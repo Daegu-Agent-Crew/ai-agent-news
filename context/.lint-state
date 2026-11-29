@@ -1,31 +1,28 @@
 {
-  "lastLint": "2026-10-25",
-  "lastLintEpoch": 1794818600,
+  "lastLint": "2026-11-29",
+  "lastLintEpoch": 1798401600,
   "filesChecked": 5,
   "filesChangedSinceLastLint": ["frameworks-overview.md", "industry-trends.md", "models-overview.md", "research-overview.md", "tools-overview.md"],
-  "totalLinksChecked": 311,
-  "recordLinksChecked": 82,
-  "anchorLinksChecked": 11,
-  "internalFileLinksChecked": 218,
+  "totalLinksChecked": 216,
+  "recordLinksChecked": 75,
+  "anchorLinksChecked": 2,
+  "internalFileLinksChecked": 132,
   "externalLinksChecked": 0,
   "externalUniqueChecked": 0,
   "criticalFixed": 0,
-  "warnings": 4,
+  "warnings": 3,
   "resolvedWarnings": 0,
   "details": {
     "criticalFixed": [],
     "lintNotes": [
-      "10/18 린트 이후 5개 활성 문서 모두 변경 (10/19~25 매일 2개씩 7회 갱신: industry 54차·research 28차·models 49차·frameworks 30차·tools 38차). 내부 링크 311건(파일 218·record 82·앵커 11) 재검사 — 크리티컬 0건.",
-      "메타데이터 5건 모두 최신 섹션 차수와 일치: industry 10/25(54차)·research 10/25(28차)·models 10/24(49차)·frameworks 10/24(30차)·tools 10/22(38차). 최신 갱신 대비 0~3일 경과로 모두 신선.",
-      "10/13 아카이브 분리 구조 유지 정상 — 활성→아카이브 앵커 링크 전수 유효 (10/18 수정분 재발 없음).",
-      "최근 7일 레코드 28건 중 26건 위키 반영. 미반영 2건(10/25 수집 Block Dessa 음성 모델·문자 메시지 AI 지도)은 당일 수집분으로 다음 갱신 배치(55차 등) 반영 대기 — 정상 파이프라인 지연.",
-      "외부 URL 검사는 이번 회차 생략 (위키 본문 외부 링크 0건, 원문 URL은 records에만 존재)."
+      "10/25 린트 이후 5개 활성 문서 모두 변경 (11/26~29 매일 2개씩 갱신: industry 69차·models 59차·tools 50차·frameworks 32차·research 32차). 내부 링크 216건(파일 132·record 75·앵커 2) 재검사 — 깨진 링크 0건.",
+      "메타데이터 5건 모두 존재·최신 섹션 차수와 일치: industry 11/29(69차)·tools 11/29(50차)·models 11/28(59차)·frameworks 11/27(32차)·research 11/26(32차). 최신 갱신 대비 0~3일 경과로 모두 신선.",
+      "11/23 이후 레코드 33건 중 30건 위키 반영. 미반영 3건(11/26 openai-chat-work-merger·11/29 sakana-sawara·11/29 claude-code-sabotage-study)은 최근 수집분으로 다음 갱신 배치 반영 대기 — 정상 파이프라인 지연."
     ],
     "warnings": [
-      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 고립 페이지 (5개 활성 위키에서 incoming links 0). 16회 연속 지적, 119일 경과 (2026-06-28~). 병합 후 리다이렉트 링크 추가 권장.",
-      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 내용 중복('2026년 6월 인간의 역할' 주제 동일) — 병합 권장. 16회 연속 지적.",
-      "⚠️ human-roles-in-agentic-era.md: 카테고리 'industry'이나 실제 내용은 'analysis'에 가까움. 16회 연속 지적.",
-      "⚠️ 10/25 수집 레코드 2건(Block Dessa·문자 AI 지도) 위키 미반영 — 다음 갱신 배치 확인 필요."
+      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 고립 페이지 (5개 활성 위키에서 incoming links 0). 17회 연속 지적, 2026-06-28~ 지속. 병합 후 리다이렉트 링크 추가 권장.",
+      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 내용 중복·카테고리 부적절('industry' vs 실제 'analysis') — 병합 권장. 17회 연속 지적.",
+      "⚠️ 11/26~29 수집 레코드 3건 위키 미반영 — 다음 갱신 배치 확인 필요."
     ],
     "resolvedWarnings": []
   }

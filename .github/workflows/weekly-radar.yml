@@ -1,7 +1,7 @@
 name: weekly-radar
 on:
   schedule:
-    - cron: "0 23 * * 0"   # KST 월요일 08:00
+    - cron: "0 23 * * 0,3"   # KST 월·목 08:00 (주 2회 — 2026-12-02 회장님 지시)
   workflow_dispatch:
 permissions:
   contents: write

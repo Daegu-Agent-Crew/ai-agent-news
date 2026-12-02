@@ -1,0 +1,27 @@
+name: weekly-radar
+on:
+  schedule:
+    - cron: "0 23 * * 0"   # KST 월요일 08:00
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 레이더 수집 (Zero-config 소스)
+        run: python3 scripts/radar_last30days.py
+      - name: lint
+        run: python3 scripts/lint_records.py || true
+      - name: 커밋·푸시
+        run: |
+          git config user.name "agent:daeguru"
+          git config user.email "agent@daeguru"
+          git add context/radar context/briefings
+          git diff --cached --quiet && echo "변경 없음" && exit 0
+          git commit -m "data(radar): 주간 바이럴 레이더 $(TZ=Asia/Seoul date +%F)"
+          git push
+# 게시판 Gemini 가이드(2026-12-02) 구현 — 2단계에서 X·YouTube 등 확장 소스 + PR 검수로 전환 예정

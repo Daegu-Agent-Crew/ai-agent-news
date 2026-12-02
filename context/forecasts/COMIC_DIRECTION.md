@@ -51,3 +51,6 @@ Include a brief current-news premise and one readable Korean narrator box for EA
 Render FOUR prominent time badges at the start of their respective scenes, using the supplied exact Korean strings: 3개월 뒤 · [date], 6개월 뒤 · [date], 1년 뒤 · [date], 5년 뒤 · [date]. A publication date or policy effective date is NOT a horizon label. Keep the current-news opening separately labeled 현재 · 기준일 [date]. Label the whole work once as a conditional future scenario.
 
 새 캐릭터 시트를 실제 이미지 참조로 전달하는 규칙은 유지한다. 별도 생성 후 품질 검수·OCR·QC_PASS·검수 재생성은 추가하지 않는다. 이번 피드백의 수동 진단을 정기 검수로 바꾸지 않는다.
+
+## 2026-12-02 GitHub 제작 방식 반영
+`../COMIC_PRODUCTION_RULES.md`의 컷별 입력 템플릿과 공통 영어 지시를 최종 생성 프롬프트에 포함한다. 특히 컷 내부 말풍선·화자 꼬리·해설 분리·보호 영역을 구체화한다. 미래편은 하루 새 팀/그날 전 컷 동일 팀이며, 6컷 틀 때문에 네 미래 시점이나 A/B를 삭제하지 않는다. HTML 조판 및 사후 자동검사를 도입한 것으로 해석하지 않는다.

@@ -67,3 +67,6 @@
 - 생성 지시 요약: original three-species expedition team, stout oatmeal burrowing mammal / slim slate-blue paddle-tailed glider / tiny terracotta lantern beetle; three model columns with emotional poses and rich mechanical greenhouse-library vignette; thin brown line, matte gouache, ivory background; no franchise references.
 - 육안 확인: 이름·세 체형·감정 포즈·하단 협업 장면. 정밀 치수·턴어라운드·상표 및 외형 유사성 법률 검토 미실시.
 - AI 생성만으로 독점 저작권·비침해·등록 가능성을 보장하지 않는다. 실제 사람의 창작 수정은 수행된 내용만 기록한다. 별도 공개 재사용 라이선스를 부여하지 않는다.
+
+## 2026-12-02 말풍선·장면 입력 보완
+뉴스/저녁 장면을 기획할 때 `context/COMIC_PRODUCTION_RULES.md`를 읽고 컷 또는 구역별 목표·감정·행동 결과·카메라·화자와 정확한 대사·말풍선 위치·해설·출처를 장면 명세에 작성한다. 대사는 컷 안 말풍선과 화자를 향한 꼬리로, 해설은 별도 상자로 표현한다. 얼굴·손·핵심 행동을 덮지 않는다. 시트 포즈 복사나 그림 아래 인용문만으로 대체하지 않는다. 이는 생성 전 입력 규칙이며 품질 검수를 추가하지 않는다.

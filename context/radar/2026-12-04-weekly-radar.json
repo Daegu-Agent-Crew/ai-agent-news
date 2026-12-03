@@ -1,0 +1,315 @@
+{
+ "generated_at": "2026-12-04",
+ "window_days": 30,
+ "mode": "zero-config-mvp",
+ "topics": [
+  {
+   "topic_id": "T1",
+   "title": "«agents» 관련 급상승",
+   "velocity_rank": 1,
+   "local_score": 0.393,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "United Airlines bans AI agents from booking flights on behalf of travelers",
+     "url": "https://news.ycombinator.com/item?id=50458900",
+     "score": 1.0
+    },
+    {
+     "src": "HN",
+     "title": "LLM agents work for their parent companies, not for you",
+     "url": "https://news.ycombinator.com/item?id=50627340",
+     "score": 0.889
+    },
+    {
+     "src": "HN",
+     "title": "My AI agents found an unmapped Maya site?",
+     "url": "https://news.ycombinator.com/item?id=50452455",
+     "score": 0.866
+    },
+    {
+     "src": "HN",
+     "title": "Restricting AI agents in mobile operating systems platforms from capturing data",
+     "url": "https://news.ycombinator.com/item?id=50572348",
+     "score": 0.611
+    },
+    {
+     "src": "HN",
+     "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+     "url": "https://news.ycombinator.com/item?id=50538303",
+     "score": 0.606
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T2",
+   "title": "«december» 관련 급상승",
+   "velocity_rank": 2,
+   "local_score": 0.733,
+   "sources": [
+    {
+     "src": "Polymarket",
+     "title": "PM: Will there be no change in Fed interest rates after the December 2026 meeting?",
+     "url": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+     "score": 1.0
+    },
+    {
+     "src": "Polymarket",
+     "title": "PM: Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+     "url": "https://polymarket.com/market/will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634",
+     "score": 0.894
+    },
+    {
+     "src": "Polymarket",
+     "title": "PM: Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+     "url": "https://polymarket.com/market/will-the-fed-decrease-interest-rates-by-50-bps-after-the-december-2026-meeting-20260729232808633",
+     "score": 0.844
+    },
+    {
+     "src": "Polymarket",
+     "title": "PM: Will Bitcoin dip to $45,000 by December 31, 2026?",
+     "url": "https://polymarket.com/market/will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
+     "score": 0.68
+    },
+    {
+     "src": "Polymarket",
+     "title": "PM: Will Bitcoin dip to $50,000 by December 31, 2026?",
+     "url": "https://polymarket.com/market/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
+     "score": 0.635
+    }
+   ],
+   "polymarket_delta": "PM: Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T3",
+   "title": "«game» 관련 급상승",
+   "velocity_rank": 3,
+   "local_score": 0.463,
+   "sources": [
+    {
+     "src": "Polymarket",
+     "title": "PM: Dota 2: Team Liquid vs LGD Gaming - Game 2 Winner",
+     "url": "https://polymarket.com/market/dota2-liquid-lgd-2026-12-03-game2",
+     "score": 0.724
+    },
+    {
+     "src": "Polymarket",
+     "title": "PM: Dota 2: Froglings vs Yellow Submarine - Game 2 Winner",
+     "url": "https://polymarket.com/market/dota2-frogli-yes-2026-12-03-game2",
+     "score": 0.482
+    },
+    {
+     "src": "GitHub",
+     "title": "nexu-io/opengame — The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20",
+     "url": "https://github.com/nexu-io/opengame",
+     "score": 0.387
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: I built a game where you are an LLM's subagent",
+     "url": "https://news.ycombinator.com/item?id=50599762",
+     "score": 0.258
+    }
+   ],
+   "polymarket_delta": "PM: Dota 2: Team Liquid vs LGD Gaming - Game 2 Winner",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T4",
+   "title": "«code» 관련 급상승",
+   "velocity_rank": 4,
+   "local_score": 0.4,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "huami1314/GestaltX — An MobileGestalt editor for iOS 27.x, featuring region-code tweaks, device pres",
+     "url": "https://github.com/huami1314/GestaltX",
+     "score": 0.69
+    },
+    {
+     "src": "HN",
+     "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+     "url": "https://news.ycombinator.com/item?id=50699217",
+     "score": 0.431
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: An agent skill that optimizes code with falsifiable hypotheses",
+     "url": "https://news.ycombinator.com/item?id=50611593",
+     "score": 0.079
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T5",
+   "title": "«llms» 관련 급상승",
+   "velocity_rank": 5,
+   "local_score": 0.19,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "I'm making LLMs work on small and old devices",
+     "url": "https://news.ycombinator.com/item?id=50468888",
+     "score": 0.403
+    },
+    {
+     "src": "HN",
+     "title": "LLMs can read and write executables byte by byte from a hex dump",
+     "url": "https://news.ycombinator.com/item?id=50546587",
+     "score": 0.327
+    },
+    {
+     "src": "HN",
+     "title": "Why I will not be using LLMs in my coding",
+     "url": "https://news.ycombinator.com/item?id=50412591",
+     "score": 0.289
+    },
+    {
+     "src": "HN",
+     "title": "Porting Rockbox to an undocumented $9 Aliexpress 'YP3' MP3 Player with LLMs",
+     "url": "https://news.ycombinator.com/item?id=50624446",
+     "score": 0.25
+    },
+    {
+     "src": "HN",
+     "title": "Understanding Positional Embeddings in Modern LLMs",
+     "url": "https://news.ycombinator.com/item?id=50506376",
+     "score": 0.144
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T6",
+   "title": "«rust» 관련 급상승",
+   "velocity_rank": 6,
+   "local_score": 0.714,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "erkamyaman/rust-anything — Rewrite your app in Rust, piece by piece, checked against the original at",
+     "url": "https://github.com/erkamyaman/rust-anything",
+     "score": 1.0
+    },
+    {
+     "src": "GitHub",
+     "title": "EL4CTEO/fast-anything — Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port",
+     "url": "https://github.com/EL4CTEO/fast-anything",
+     "score": 0.428
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T7",
+   "title": "«agent» 관련 급상승",
+   "velocity_rank": 7,
+   "local_score": 0.29,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "simplexai-labs/linger — Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim ",
+     "url": "https://github.com/simplexai-labs/linger",
+     "score": 0.446
+    },
+    {
+     "src": "HN",
+     "title": "ClawDOS – An AI coding agent for DOS",
+     "url": "https://news.ycombinator.com/item?id=50586292",
+     "score": 0.134
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T8",
+   "title": "«show» 관련 급상승",
+   "velocity_rank": 8,
+   "local_score": 0.235,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "krisgfx9/Wireless-Device-Battery-Monitor — Show the battery level of wireless mice, headsets, keyboa",
+     "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+     "score": 0.458
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Drive around my village in 3D",
+     "url": "https://news.ycombinator.com/item?id=50574412",
+     "score": 0.156
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Aircad – Professional drafting and 3D modeling in the browser",
+     "url": "https://news.ycombinator.com/item?id=50441350",
+     "score": 0.092
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T9",
+   "title": "«linux» 관련 급상승",
+   "velocity_rank": 9,
+   "local_score": 0.429,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "pithings/unkernel — A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a",
+     "url": "https://github.com/pithings/unkernel",
+     "score": 0.453
+    },
+    {
+     "src": "GitHub",
+     "title": "AFK-surf/xnulinux — XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
+     "url": "https://github.com/AFK-surf/xnulinux",
+     "score": 0.406
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T10",
+   "title": "«inference» 관련 급상승",
+   "velocity_rank": 10,
+   "local_score": 0.229,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "alesha-pro/llm.asm — Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch ",
+     "url": "https://github.com/alesha-pro/llm.asm",
+     "score": 0.41
+    },
+    {
+     "src": "HN",
+     "title": "6 Hours of YouTube and 85 handtyped pages of notes on LLM Inference – Start here",
+     "url": "https://news.ycombinator.com/item?id=50424199",
+     "score": 0.049
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  }
+ ]
+}

@@ -3,41 +3,13 @@
 ## 메타데이터
 - **카테고리**: frameworks
 - **관련 뉴스 수**: 51
-- **최종 업데이트**: 2026-11-27 (32차 갱신)
+- **최종 업데이트**: 2026-12-04 (33차 갱신)
 
 ## 요약
 2026년 6월 현재, 에이전트 프레임워크 생태가 8개 주력 SDK로 정리되었다. Microsoft Agent Framework(MAF)가 BUILD 2026에서 Agent Harness·CodeAct·Foundry Hosted Agents를 발표하며 프로덕션 배포 인프라를 통합했고, Anthropic은 Claude Agent SDK를 별도 월간 크레딧 과금제로 전환했다. Cisco의 FAPO는 파이프라인 단계별 자동 디버깅을, 화웨이는 OS 수준 통합이라는 각기 다른 접근을 보여준다. MCP가 200+ 서버를 확보하며 사실상 표준 도구 프로토콜로 자리 잡았고, ACP가 A2A로 통합되며 Linux Foundation 산하로 이관되었다. 9월 들어 하네스의 성숙 축이 세 방향으로 뚜렷해졌다 — 운영 내구성(OpenClaw 원자적 업데이트, 22차), AI 친화성(Flet MCP 서버, 22차), 그리고 비용 효율(AWS Strands Harness의 하네스별 비용·정확도 비교표, 23차). 9월 넷째 주 말, '상시 가동'이 하네스 경쟁의 제4축으로 확립됐다(24차) — OpenAI Dots가 dot마다 전용 클라우드 컴퓨터·브라우저를 부여해 로그오프 후에도 과제를 추구하게 했고(읽기 전용 백그라운드·승인 규칙 등 권한 계층 설계 동반), Shopify는 WebMCP를 체크아웃까지 열어 get·update·complete 3도구와 구매자 승인으로 거래 완결을 프로토콜에 맡겼다. 10월 첫째 주, 하네스의 조립 단위가 변했다(25차) — Earendil Pi 1.0이 Jev 같은 비LLM 판단 모델을 1급 구성요소(Codemode)로 편입하고 '계획 Opus·구현 GPT·전환 판단 Jev'의 가상 모델 데모로 판단 계층의 하네스 편입 실측을 열었으며, 장기 실행용 Pi Durable을 별도 패키지로 분리해 내구성 실행 진영(Restate·Temporal)에 오픈소스 하네스가 합류했다. 10월 둘째 주, 하네스의 교체 단위가 전층으로 일반화됐다(26차) — DeepSeek Harness v0.2가 모델 어댑터·도구 레지스트리·에이전트 루프까지 모두 플러그인으로 교체하는 구조와 공식 데스크톱 앱을 갖추고, 코딩을 넘어 일상 업무(문서 처리·예약 실행)로 영역을 넓혔다. 이어 27차에서는 에이전트의 정의·배포 단위 자체가 패키지화됐다 — Docker Agent가 YAML 선언형 정의·MCP 도구·공급자 무관 모델 지원과 함께 에이전트를 OCI 레지스트리로 push·pull하는 구조를 Docker Desktop 4.63+에 기본 탑재하며, '에이전트 = 배포 가능한 패키지'라는 관점을 수백만 개발자 데스크톱에 도달시켰다. 이어 28차에서는 하네스의 개선 단위가 열렸다 — Google Cloud AI Research의 Harness²가 모델 가중치를 고정한 채 프롬프트·가드레일·메모리·도구 안내·서브에이전트·스킬·스크립트·플러그인 8개 하네스 구성요소(각각 파일로 마운트)를 배포 중 '제안–탐침–조합' 단계로 재귀 개선하고, 채택된 교훈을 EXPERIENCE.md 경험 라이브러리에 축적한다. 정답 검증기가 없는 '열린 세계'가 대상이며, 1회 개선만으로 4개 모델·하네스 조합이 3개 벤치마크 모두 향상(최대 WorkBuddy-Bench +11.5점) — '같은 모델, 더 나은 하네스'의 실측이 열렸다. 이어 29차에서는 내구성이 하네스 바깥의 공통 계층으로 분리됐다 — Vercel이 durable-harness(npm·Apache-2.0·0.0.x)로 Pi·OpenCode·fx·Claude Code·Codex를 수정 없이 감싸고, 턴의 각 단계를 의도·결과 내구성 로그로 기록한 뒤 큐 기반 재개·토큰 이중 과금 방지·replay safe/never 멱등성 명시로 클라우드 상시 코딩 에이전트의 크래시 복구를 인프라 경쟁 포인트로 만들었다(29차). 이어 30차에서는 격리가 실행 계층으로 완성됐다 — NVIDIA OpenShell(Apache-2.0·0.1.x)이 자율 에이전트 무리를 격리 샌드박스에 두고 커널 계측으로 모든 파일 접근·시스템 콜·네트워크 연결에 정책을 강제하며, 에이전트는 실제 자격 증명을 보지 못하고 승인된 엔드포인트로 가는 요청에만 주입을 받으며, 정책 변경은 승인 전 형식 검증으로 위험한 신규 권한을 사전 점검한다(30차). 이어 31차에서는 조정의 위상 자체가 논쟁거리가 됐다 — Microsoft Research의 Agensh가 중앙 오케스트레이터 없이 모든 워커가 같은 5단계 루프(읽기→CLAIM 선점·DM 조정→작업·검증→공유 Git 병합)를 프롬프트 안에서 비동기 반복하는 분산 하네스를 MIT로 공개했고, ProgramBench 최난 5과제에서 1개→128개 에이전트 19.31%→28.78%(GPT-5.6-sol)·pandoc 1,024개 55.06%와 함께 규모별 창발(8개 인터페이스 합의→32개 상호 리뷰→1,024개 통합자 역할, 하드코딩 없음)을 관측했다 — 리드+서브에이전트 주류(Claude Code 팀·Codex·Copilot fleet·Kimi Swarm)에 대한 반대 방향의 실증 데이터다(31차).
 
 ## 📦 이전 갱신 아카이브
 이전 차수와 초기 상세 섹션은 [archive/frameworks-overview-archive.md](archive/frameworks-overview-archive.md)로 분리 (2026-10-13, 위키 비대화로 갱신 작업 지연 대응). 본 문서는 메타데이터·요약 + 최근 8개 차수만 유지. 과거 차수 교차 참조(예: 'N차')는 아카이브에서 찾을 것.
-
-## 2026년 10월 25차 갱신: 미니멀 하네스의 1.0 — 판단 계층의 편입과 내구성의 분리
-
-24차가 '상시 가동'을 하네스 경쟁의 제4축으로 확립했다면, 25차는 그 기반 위에서 하네스의 조립 단위 자체가 바뀌는 갱신이다(이월 처리). Earendil Pi 1.0은 Jev 같은 비LLM 판단 모델을 1급 구성요소로 편입(Codemode)했고, 장기 실행 능력은 코어를 바꾸지 않고 별도 패키지 Pi Durable로 분리했다. '판단 계층의 하네스 편입'과 '내구성의 분리' — [모델 36차](models-overview.md)의 판단 계층 클론 전쟁과 [산업 42차](industry-trends.md) Restate의 내구성 실행 자본화가 하네스 쪽에서 만나는 지점이다.
-
-### Earendil Pi 1.0 — Codemode로 비LLM 판단 모델을 1급 구성요소로, Pi Durable로 내구성을 분리 ⭐⭐⭐
-
-**출처**: [Earendil 공식 블로그](../records/2026-10-01-earendil-pi-1-0-agent-harness.md) (10/1 발표·10/2 수집, official, 교차 확인 1 — Pi 1.0·Pi Durable 두 글이 동시에 HN 50pt+)
-
-- **내용**: 주간 수십만 명 사용자(회사 주장)의 미니멀 에이전트 하네스 정식판 — 수개월간 이슈·풀 리퀘스트 피드백으로 "사람과 기업이 의존할 수 있는" 안정판으로 다듬음. 1.0 추가: **Codemode**(MCP + Jev·이미지 모델 같은 비LLM 모델 기본 지원)·가상 모델 확장·지연 도구 로딩·Anthropic 모델용 캐시 워밍·대화 중 시스템 메시지·새 TUI 테마·기본 전체 화면. "검증된 기능만 실제 효용과 추가 복잡도를 따져 채택" — 매주 바뀌는 에이전트 도구 유행을 걸러내는 미니멀 원칙 유지. 장기 실행 에이전트 애플리케이션용 **Pi Durable**을 별도 실험 패키지로 공개(둘 다 MIT)
-- **데모**: Pi가 스스로 확장을 작성해 '계획은 Claude Opus, 구현은 GPT, 전환 판단은 Jev'인 **가상 모델** 구성 — 비싼 모델과 싼 판정 모델의 역할 분리를 사용자가 직접 조립
-
-### 보조: agent-wow — 도구를 주지 않고 만들게 하는 하네스(code-as-action) ⭐
-
-**출처**: [agent-wow 블로그](../records/2026-10-02-agent-wow-gpt-6-astra-world-of-warcraft.md) (10/2 발표·10/3 수집, community)
-
-- GPT-6 Astra(xhigh)가 Codex에서 World of Warcraft 시작 지역 퀘스트를 40분 만에 완료(사망 0). 이동·전투 같은 게임 메커니즘을 정의하지 않고 **표준 모듈 시스템만 노출** — 에이전트가 필요한 도구를 스스로 코드로 생성(Mindcraft의 Mineflayer API 방식 계승). 하네스 구현 복잡도(버그 많은 이동 기능에 1만 6천 줄을 쓴 뒤 방향 전환)를 모델의 코딩·디버깅 능력 의존으로 바꾸는 트레이드오프. 단일 실행·단일 개발자 보고 — 재현성 미확인
-
-### 프레임워크 생태계에서의 의미
-
-1. **판단 계층의 하네스 편입 실측**: [모델 36차](models-overview.md) 판단 계층 클론 전쟁(OpenAI Decisions API·Cloudflare Clef·AWS Strands Decider 2B)이 API 상품의 경쟁이었다면, Codemode는 그 판단 모델을 하네스가 1급으로 소비하는 첫 오픈소스 정식판 — '계획 Opus·구현 GPT·전환 판단 Jev' 가상 모델은 [17차 HydraFusion](archive/frameworks-overview-archive.md#2026년-9월-17차-갱신-github-hydrafusion--요청마다-워크플로를-설계하는-런타임-오케스트레이션) Single·Cascade·Critique의 오픈소스 자가 조립 버전. 지연 도구 로딩·캐시 워밍은 [23차](#2026년-9월-23차-갱신-하네스-비용의-정량화--감싸는-시스템이-측정-가능한-경쟁-축이-되다) 하네스 비용 축의 실용 최적화로 합류
-2. **내구성의 분리 — 상시 가동 제4축의 오픈소스 대답**: [24차](#2026년-9월-24차-갱신-상시-에이전트의-제품화--지속성의-하드웨어화와-거래의-프로토콜화) OpenAI Dots가 지속성을 전용 클라우드 머신(하드웨어화)으로 답했다면 Pi는 내구성을 별도 기반으로 분리 — Restate·Temporal([산업 42차](industry-trends.md))의 내구성 실행 엔진 진영에 오픈소스 하네스 측이 진입. 미니멀 코어를 지키면서 장기 실행 수요를 별도 패키지로 흡수하는 '분리' 설계는 [22차](#2026년-9월-22차-갱신-하네스의-성숙--자기-수리와-ai-친화-신뢰성의-두-방향) 자기 수리(OpenClaw 원자적 업데이트)와 직교하는 패턴
-3. **접근 권한 갈등의 첫 오픈 하네스 사례**: 같은 날 HN에 Figma가 MCP 접근을 화이트리스트 클라이언트로 제한하며 Pi를 배제했다는 게시물 — [산업 36차](industry-trends.md) 아마존-Muse 차단·Apple FDA 통제 강화([산업 42차](industry-trends.md))와 같은 '문지기' 축에서 오픈소스 하네스가 명시적 피해자가 된 첫 보고(단일 X 게시물 근거 — 공식 확인 대기)
-
-### 25차 갱신 요약
-하네스의 조립 단위가 'LLM 단일 모델'에서 'LLM+비LLM 판단 모델+내구성 기반'으로 이동했다. 관전점: ① Codemode 가상 모델 패턴의 실측 성능·비용(⑰ TCO 축 편입) ② Pi Durable의 성숙과 내구성 실행 엔진(Restate·Temporal) 결합 여부 ③ Figma 화이트리스트 갈등의 공식화와 접근 권한 축(70) 편입 (신설 98)
-
-> 💡 **교차 참조**: [모델 36차](models-overview.md) 판단 계층 클론 전쟁의 하네스 편 실측 — Jev가 계획-구현-전환 루프에서 어느 자리를 차지하는지. [산업 42차](industry-trends.md) Restate가 같은 내구성 실행 축의 자본 편, Pi Durable이 오픈소스 편. agent-wow의 code-as-action은 Minecraft·Factorio 계열 평가 환경([연구 동향](research-overview.md))의 MMORPG 확장 — '도구를 주는 하네스'(MCP 중심)와 '도구를 만들게 하는 하네스'(code-as-action)라는 설계 스펙트럼의 양끝이 같은 주에 관측됨.
 
 ## 2026년 10월 26차 갱신: 하네스의 전층 교체와 데스크톱 도달 — DeepSeek Harness v0.2
 
@@ -166,3 +138,25 @@
 접근 계층이 표준(프로토콜)에서 관문(약관)으로 넘어갔다 — 구글이 Workspace MCP 8종 GA와 함께 에이전트의 REST 직접 접근을 차단하고 30일 데이터 상한을 단 32차다. 하네스 축에 '접근 관문'이 합류.
 
 > 💡 **교차 참조**: [산업 53차](industry-trends.md) 월마트 Agent Gateway·45차 차단 실태 보도의 접근 관문 축, [도구 42차](tools-overview.md) Apple Full Disk Access 권한 관문과 OS-플랫폼 2중 구도, [research 28차](research-overview.md)·31차 하네스 축의 연속선. 관전점: 전환 실측·장기 기억 제약·커버리지 공백·타 플랫폼 추종
+
+---
+
+## 2026년 11월 33차 갱신: 태스크 단위 사고 — Antigravity의 프론티어 모델 라우팅과 셀프 호스팅
+
+### 1. 구글 Antigravity 리더 Varun Mohan — Gemini 4 Neon·Orchestrator·/swarm·Remote Agents, 에이전트 시대의 소프트웨어 엔지니어링 ⭐⭐⭐
+
+**출처**: [Google 공식 블로그](../records/2026-12-01-google-antigravity-varun-mohan.md) (11/30 발행·12/1 수집, official, 교차 확인 1)
+
+- **내용**: Antigravity에 Gemini 4 Neon·Hydrogen·Carbon과 Orchestrator·/swarm·Remote Agents 등 에이전틱 기능 추가 — 데스크톱 앱·CLI·IDE 확장 전반에서 장기(long-horizon) 코딩·테스트·멀티에이전트 워크플로를 한 곳에서 실행. Mohan 본인이 Antigravity로 Antigravity를 만들고 모니터링(자체 하네스·제품 경험을 반복 개선하도록 계측). 50개 이상 개발 도구·클라우드 서비스·MCP 서버 연동, Remote Agents는 클라우드 VM에서 독립 실행 후 모바일·브라우저로 진행 확인. "긴 태스크의 모든 턴에 적합한 단일 모델은 없다" — Neon을 광역 코드베이스 실무형으로, Carbon 등이 다른 역할
+- **배치 (모델 라우팅의 공식 입장화)**: 25차 Pi Codemode('계획 Opus·구현 GPT·판단 Jev' 가상 모델)의 빅테크 편 — 턴마다 적합한 모델을 라우팅하는 구조가 구글 공식 제품으로 완성. Remote Agents의 비동기 클라우드 실행은 29차 Vercel durable-harness·24차 Dots 전용 머신과 같은 상시 가동 축. 셀프 호스팅(Antigravity로 Antigravity 개선)은 28차 Harness² 재귀 개선과 같은 '하네스가 자신을 개선한다' 축
+- **관전**: ① Codex·Claude Code와의 태스크 단위 개발 패러다임 경쟁 귀결 ② Remote Agents의 노트북 떠난 실행이 감독·리뷰 UX로 어떻게 회귀하는지 ③ "codebases need to be designed for agent testing" 주장의 실무 표준화
+
+### 33차 갱신 분석: 코딩 에이전트의 3단계 이행
+1. **자동완성 → 태스크 단위**: "라인 단위가 아니라 태스크 단위" 사고 전환이 코딩 도구 전반의 패러다임 — 개발자 역할이 리뷰·감독 중심으로 이동하는 [산업 위키](industry-trends.md) 인력 구조 논의와 직결
+2. **단일 모델 신화의 종언**: 턴마다 모델을 바꾸는 라우팅이 공식 제품 철학으로 선언 — 34차 OpenCode 모델 혼합 오케스트레이션의 프런티어 편
+3. **감독의 비동기화**: Remote Agents로 작업이 기기를 떠나고 리뷰만 돌아오는 구조 — 31차 Agensh 분산 조정·38차 Claude Duet 능동형 앱과 함께 '감독 시점'이 재설계되는 흐름
+
+> 💡 **종합 교차 참조**: 25차 Pi Codemode·28차 Harness²·29차 durable-harness·31차 Agensh의 하네스 축 계보, [모델 위키](models-overview.md) 62차 Amazon Ergo·Mistral Clipstral과 같은 주, [도구 위키](tools-overview.md) 52차 OpenAI Dots(배포층 경쟁의 코딩 편 대응)와 교차.
+
+### 33차 갱신 요약
+Antigravity가 Gemini 4 3종과 Orchestrator·/swarm·Remote Agents로 장기 코딩·멀티에이전트 워크플로를 통합하며, "태스크 단위 사고"와 턴마다 모델 라우팅을 구글 공식 철학으로 제시한 33차다. Antigravity로 Antigravity를 만드는 셀프 호스팅 개발도 함께 기록.

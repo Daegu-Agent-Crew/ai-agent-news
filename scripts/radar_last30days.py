@@ -58,14 +58,18 @@ def fetch_polymarket():
     out = []
     try:
         d = get('https://gamma-api.polymarket.com/markets?closed=false&order=volume24hr&ascending=false&limit=10')
-        for m in d[:10]:
+        AI_KEYWORDS = ('ai', ' artificial ', 'agent', 'llm', 'gpt', 'claude', 'gemini', 'openai', 'anthropic', 'tech', 'robot', 'automation', 'chip', 'nvidia', 'quantum', 'regulat', 'crypto', 'bitcoin halving', 'superintelligence')
+        for m in d[:30]:
+            q = ((m.get('question') or '') + ' ' + (m.get('slug') or '')).lower()
+            if not any(k in q for k in AI_KEYWORDS):
+                continue
             out.append({'title': 'PM: ' + (m.get('question') or m.get('slug') or '')[:80], 'url': 'https://polymarket.com/market/' + (m.get('slug') or ''),
                         'engagement': float(m.get('volume24hr') or 0), 'src': 'Polymarket', 'when': ''})
     except Exception as e:
         out.append({'error': 'Polymarket:' + str(e)[:60], 'title': '', 'url': '', 'engagement': 0, 'src': 'Polymarket', 'when': ''})
     return out
 
-STOP = set('the a an and for with from that this you your are was were has have will can how why what who ai'.split())
+STOP = set(('the a an and for with from that this you your are was were has have will can how why what who ai market game games new best top via using make makes making ' + 'january february march april may june july august september october november december ' + 'btc eth bitcoin ethereum fed rate rates interest dota esports opengame league team season').split())
 def tokens(t):
     return set(w for w in re.findall(r'[a-zA-Z]{4,}', (t or '').lower()) if w not in STOP)
 

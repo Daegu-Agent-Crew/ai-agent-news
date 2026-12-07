@@ -9,7 +9,7 @@
 - **카테고리**: industry
 - **태그**: [vibecoding, ai-agents, conservation, citizen-development, fieldwork, software-democratization]
 - **소스 권위**: community
-- **교차 확인**: 1 (단일 현장 관찰 블로그)
+- **교차 확인**: 1
 - **중요도**: ⭐⭐ (1 + HN 프론트페이지 유의미 반응 1)
 - **신선도**: fresh
 

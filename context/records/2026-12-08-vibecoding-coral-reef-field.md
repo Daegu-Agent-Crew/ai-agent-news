@@ -10,7 +10,7 @@
 - **태그**: [vibecoding, ai-agents, conservation, citizen-development, fieldwork, software-democratization]
 - **소스 권위**: community
 - **교차 확인**: 1
-- **중요도**: ⭐⭐ (1 + HN 프론트페이지 유의미 반응 1)
+- **중요도**: ⭐⭐
 - **신선도**: fresh
 
 ## 핵심 요약

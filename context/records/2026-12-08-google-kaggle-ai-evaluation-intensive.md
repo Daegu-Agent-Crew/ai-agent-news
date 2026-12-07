@@ -9,8 +9,8 @@
 - **카테고리**: tool
 - **태그**: [google, kaggle, evaluation, benchmarks, agents, education, llm-judge]
 - **소스 권위**: official
-- **교차 확인**: 1 (Google 공식 발표 단일 소스)
-- **중요도**: ⭐⭐⭐ (1 + official 2)
+- **교차 확인**: 1
+- **중요도**: ⭐⭐⭐
 - **신선도**: fresh
 
 ## 핵심 요약

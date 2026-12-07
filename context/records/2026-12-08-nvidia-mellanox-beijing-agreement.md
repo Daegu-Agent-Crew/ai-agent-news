@@ -9,8 +9,8 @@
 - **카테고리**: industry
 - **태그**: [nvidia, china, export-controls, mellanox, deepseek, infiniband, regulation]
 - **소스 권위**: major-media
-- **교차 확인**: 5 (TechCrunch, Reuters, CBS News, Bloomberg, ACM 논문)
-- **중요도**: ⭐⭐⭐⭐⭐ (1 + major-media 1 + 교차확인 3건 이상 2 + 커뮤니티 유의미 반응 1)
+- **교차 확인**: 5
+- **중요도**: ⭐⭐⭐⭐⭐
 - **신선도**: fresh
 
 ## 핵심 요약

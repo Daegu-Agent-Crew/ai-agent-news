@@ -9,8 +9,8 @@
 - **카테고리**: model
 - **태그**: [cohere, transcribe-2, asr, speech-recognition, open-source, on-device, nano]
 - **소스 권위**: official
-- **교차 확인**: 3 (Cohere 공식 블로그, TechCrunch, HN 프론트페이지)
-- **중요도**: ⭐⭐⭐⭐⭐ (1 + official 2 + 교차확인 3건 2 + HN 유의미 반응 1)
+- **교차 확인**: 3
+- **중요도**: ⭐⭐⭐⭐⭐
 - **신선도**: fresh
 
 ## 핵심 요약

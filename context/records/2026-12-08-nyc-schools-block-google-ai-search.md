@@ -9,8 +9,8 @@
 - **카테고리**: industry
 - **태그**: [google, education, ai-overviews, gemini, nyc-schools, policy, k-12]
 - **소스 권위**: major-media
-- **교차 확인**: 5 (Chalkbeat, PBS, CBS, WTOP, AP)
-- **중요도**: ⭐⭐⭐⭐⭐ (1 + major-media 1 + 교차확인 3건 이상 2 + 커뮤니티 유의미 반응 1)
+- **교차 확인**: 5
+- **중요도**: ⭐⭐⭐⭐⭐
 - **신선도**: fresh
 
 ## 핵심 요약

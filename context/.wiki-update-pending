@@ -1,5 +1,4 @@
-# 2026-12-07: model 63차(MiniMax-M4 ⭐5, Prelude 9B, Mirage ⭐4), industry 73차(OpenAI-Apollo 접근 제한 ⭐4, Claude 탈옥 재현 ⭐4, Anything 종료 ⭐3) 처리 완료.
+# 2026-12-08: research 36차(Anthropic loss 페이싱 ⭐5, DeepSeek-V4.1-Flash RTX4090 ⭐4, Sakana HilbNets ⭐4), industry 74차(Goldman AI 노동 ⭐4, 암호학 공동 성명 ⭐4, Pangram ⭐3, YouTube ⭐3) 처리 완료.
 이월 항목 (다음 갱신 대상):
-- research 후보(이월): DeepSeek-V4.1-Flash 단일 RTX 4090 실측(⭐4, Axel Labs — 카테고리 research), Sakana HILBNets 기하학 프레임워크(⭐2), Anthropic 손실페이싱 지표(⭐2 — industry 72차에서 항목 소개됨, 리서치/산업 배치 재검토), Pangram AI 탐지기 한계(⭐2)
-- industry 후보(이월): Goldman AI 노동 조기 신호(⭐2), Sanders 국가비상선언(⭐2 — 71차에서 이미 항목 처리됨으로 표시, 확인 후 제외 가능), YouTube AI 음원 정산(⭐2), OpenAI·Anthropic 암호화폐 취약점(⭐2)
-- tool/framework 후보: Gemini mid-conversation instructions(⭐5 — framework, 이미 framework 34차에서 처리 완료로 표시), CellGemma(⭐2, DeepMind 세포 반응 예측 오픈 모델)
+- tool/framework 후보: CellGemma(⭐2, DeepMind 세포 반응 예측 오픈 모델 — 모델 위키 후보로 계속 이월), Gemini mid-conversation instructions(⭐5 — framework, 이미 framework 34차에서 처리 완료로 표시)
+- 최근 미처분 records 참고: Cohere Transcribe 2 Nano(12/08), Google-Kaggle AI 평가 인텐시브(12/08), NYC 학교 Google AI 검색 차단(12/08), vibecoding coral reef(12/08), Cactus Mirage 22MB 비전 모델(12/07), NVIDIA-Mellanox 베이징 협정(12/08) — 다음 수집 주기에서 카테고리 배정 후 처리

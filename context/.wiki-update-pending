@@ -1,4 +1,5 @@
-# 2026-12-08: research 36차(Anthropic loss 페이싱 ⭐5, DeepSeek-V4.1-Flash RTX4090 ⭐4, Sakana HilbNets ⭐4), industry 74차(Goldman AI 노동 ⭐4, 암호학 공동 성명 ⭐4, Pangram ⭐3, YouTube ⭐3) 처리 완료.
+# 2026-12-09: tool 54차(GitHub Copilot Fusion GA ⭐5, Google·Kaggle AI 평가 집중과정 ⭐3 — 이월 처리), model 64차(Nano Banana 3 ⭐5, Cohere Transcribe 2/Nano ⭐5) 처리 완료.
 이월 항목 (다음 갱신 대상):
-- tool/framework 후보: CellGemma(⭐2, DeepMind 세포 반응 예측 오픈 모델 — 모델 위키 후보로 계속 이월), Gemini mid-conversation instructions(⭐5 — framework, 이미 framework 34차에서 처리 완료로 표시)
-- 최근 미처분 records 참고: Cohere Transcribe 2 Nano(12/08), Google-Kaggle AI 평가 인텐시브(12/08), NYC 학교 Google AI 검색 차단(12/08), vibecoding coral reef(12/08), Cactus Mirage 22MB 비전 모델(12/07), NVIDIA-Mellanox 베이징 협정(12/08) — 다음 수집 주기에서 카테고리 배정 후 처리
+- industry 후보(75차): OpenRouter State of AI 2026(⭐4 — 에이전트 토큰 79%·주간 250조), Microsoft RSI 규제 촉구·neuralese 경고(⭐4), Anthropic Claude 암호 해석 연구 금지(⭐5), NYC 학교 Google AI 검색 차단(12/08), NVIDIA-Mellanox 베이징 협정(12/08)
+- framework 후보: Gemini mid-conversation instructions(⭐5 — 이미 framework 34차 처리 완료로 표시, 중복 처리 금지), CellGemma(⭐2 — 모델 위키 후보로 계속 이월)
+- tool 후보 참고: vibecoding coral reef(12/08) — 다음 수집 주기에서 카테고리 배정 후 처리

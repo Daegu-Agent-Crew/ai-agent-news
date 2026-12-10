@@ -7,7 +7,7 @@
    "topic_id": "T1",
    "title": "«agents» 관련 급상승",
    "velocity_rank": 1,
-   "local_score": 0.458,
+   "local_score": 0.445,
    "sources": [
     {
      "src": "GitHub",
@@ -19,222 +19,228 @@
      "src": "HN",
      "title": "United Airlines bans AI agents from booking flights on behalf of travelers",
      "url": "https://news.ycombinator.com/item?id=50458900",
-     "score": 0.904
+     "score": 0.88
     },
     {
      "src": "HN",
      "title": "LLM agents work for their parent companies, not for you",
      "url": "https://news.ycombinator.com/item?id=50627340",
-     "score": 0.804
+     "score": 0.783
     },
     {
      "src": "HN",
      "title": "My AI agents found an unmapped Maya site?",
      "url": "https://news.ycombinator.com/item?id=50452455",
-     "score": 0.783
+     "score": 0.762
     },
     {
      "src": "HN",
      "title": "Restricting AI agents in mobile operating systems platforms from capturing data",
      "url": "https://news.ycombinator.com/item?id=50572348",
-     "score": 0.552
+     "score": 0.538
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "**사실** — HN에는 유나이티드항공의 AI 에이전트 대리 예약 금지 보도와 에이전트의 데이터 접근·소속 회사 이해관계에 관한 글이 함께 올라왔고, GitHub에는 에이전트용 3D 엔진 Sculta가 등장했다. **해석** — 이 묶음은 하나의 사건이 아니라 에이전트의 능력 확대와 사용 권한·통제 문제를 대비시키는 콘텐츠 소재다.",
-   "action_plan_3lines": "①예약 금지 보도를 훅으로 60초 쇼츠 대본 작성 ②출처별 주장과 크루의 승인 게이트 해석을 분리 ③검증 전 단정 표현을 줄인 썸네일 시안 준비"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T2",
    "title": "«rust» 관련 급상승",
    "velocity_rank": 2,
-   "local_score": 0.721,
+   "local_score": 0.694,
    "sources": [
     {
      "src": "GitHub",
      "title": "erkamyaman/rust-anything — Rewrite your app in Rust, piece by piece, checked against the original at",
      "url": "https://github.com/erkamyaman/rust-anything",
-     "score": 0.989
+     "score": 0.953
     },
     {
      "src": "GitHub",
      "title": "EL4CTEO/fast-anything — Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port",
      "url": "https://github.com/EL4CTEO/fast-anything",
-     "score": 0.452
+     "score": 0.434
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "**사실** — rust-anything 저장소는 원본과 대조하며 앱을 단계적으로 Rust로 재작성하는 방식을, fast-anything은 프로파일링으로 찾은 느린 일부 함수만 포팅하는 방식을 소개한다. **해석** — 두 프로젝트의 대비는 크루 스크립트에도 전면 재작성보다 병목 측정이 먼저인지 점검할 계기다.",
-   "action_plan_3lines": "①만화·뉴스 파이프라인의 실행 시간 측정 지점 선정 ②핫스팟이 확인되면 작은 함수 하나만 개선안 비교 ③전면 Rust 전환은 근거가 생길 때까지 보류"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T3",
-   "title": "«agent» 관련 급상승",
-   "velocity_rank": 3,
-   "local_score": 0.249,
-   "sources": [
-    {
-     "src": "GitHub",
-     "title": "microsoft/FreeHand — An agent harness that leaves the decisions to the model: one bash tool, a ~200-",
-     "url": "https://github.com/microsoft/FreeHand",
-     "score": 0.585
-    },
-    {
-     "src": "GitHub",
-     "title": "simplexai-labs/linger — Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim ",
-     "url": "https://github.com/simplexai-labs/linger",
-     "score": 0.409
-    },
-    {
-     "src": "GitHub",
-     "title": "nexu-io/opengame — The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20",
-     "url": "https://github.com/nexu-io/opengame",
-     "score": 0.408
-    },
-    {
-     "src": "HN",
-     "title": "ClawDOS – An AI coding agent for DOS",
-     "url": "https://news.ycombinator.com/item?id=50586292",
-     "score": 0.121
-    },
-    {
-     "src": "HN",
-     "title": "Launch HN: StarSling (YC P25) – Self-improving CI for agent-volume repos",
-     "url": "https://news.ycombinator.com/item?id=50536468",
-     "score": 0.085
-    }
-   ],
-   "polymarket_delta": "",
-   "korean_summary": "**사실** — Microsoft의 FreeHand는 단일 bash 도구와 모델 자체의 컨텍스트 관리를 내세우는 에이전트 하네스이며, Linger는 PC 로컬 실행 개인 에이전트를 지향한다. **해석** — 같은 ‘agent’ 키워드로 묶였지만 지향점은 달라, 이번에는 크루의 에이전트 스택과 비교 가능한 FreeHand를 별도 평가 대상으로 고른다.",
-   "action_plan_3lines": "①FreeHand의 도구·컨텍스트·비용 계측 구조 문서화 ②격리 환경에서 동일한 소형 작업을 기존 스택과 비교 ③성과와 권한 위험을 함께 기록해 도입 여부 판단"
-  },
-  {
-   "topic_id": "T4",
    "title": "«windows» 관련 급상승",
-   "velocity_rank": 4,
-   "local_score": 0.649,
+   "velocity_rank": 3,
+   "local_score": 0.656,
    "sources": [
     {
      "src": "GitHub",
      "title": "larpcity/larp — larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility l",
      "url": "https://github.com/larpcity/larp",
-     "score": 0.887
+     "score": 0.904
     },
     {
      "src": "GitHub",
      "title": "mxhm11cr/WSM — Run macOS applications on your Windows desktop, with a background runtime and in",
      "url": "https://github.com/mxhm11cr/WSM",
-     "score": 0.411
+     "score": 0.408
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "**사실** — GitHub의 larp는 Xbox Series와 Windows D3D12 호환 계층을, WSM은 Windows 데스크톱에서 macOS 앱 실행을 표방한다. **해석** — 두 프로젝트는 호환성 실험이라는 공통점은 있지만 크루의 현행 Termux·웹 자산과 연결이 약하다.",
-   "action_plan_3lines": "①호환성 실험 사례로만 출처 보관 ②크루 파이프라인 의존성이 생기면 재검토 ③이번 주 실행 후보에서 제외"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
-   "topic_id": "T5",
-   "title": "«llms» 관련 급상승",
-   "velocity_rank": 5,
-   "local_score": 0.198,
-   "sources": [
-    {
-     "src": "HN",
-     "title": "I'm making LLMs work on small and old devices",
-     "url": "https://news.ycombinator.com/item?id=50468888",
-     "score": 0.364
-    },
-    {
-     "src": "HN",
-     "title": "LLMs can read and write executables byte by byte from a hex dump",
-     "url": "https://news.ycombinator.com/item?id=50546587",
-     "score": 0.296
-    },
-    {
-     "src": "HN",
-     "title": "Porting Rockbox to an undocumented $9 Aliexpress 'YP3' MP3 Player with LLMs",
-     "url": "https://news.ycombinator.com/item?id=50624446",
-     "score": 0.226
-    },
-    {
-     "src": "HN",
-     "title": "Understanding Positional Embeddings in Modern LLMs",
-     "url": "https://news.ycombinator.com/item?id=50506376",
-     "score": 0.13
-    },
-    {
-     "src": "HN",
-     "title": "Harsher on Male? Evaluating LLMs on Gender-Asymmetric Moral Framing in Conflicts",
-     "url": "https://news.ycombinator.com/item?id=50597743",
-     "score": 0.108
-    }
-   ],
-   "polymarket_delta": "",
-   "korean_summary": "**사실** — HN에는 구형 기기에서 LLM 구동, hex dump로 실행파일 조작, 저가 MP3 플레이어의 Rockbox 포팅, 위치 임베딩과 평가 연구가 함께 등장했다. **해석** — ‘LLMs’라는 넓은 단어 외의 단일 흐름은 약하지만, 저사양 기기 활용은 Termux 운영과 접점이 있다.",
-   "action_plan_3lines": "①저사양 구동 사례의 요구사양 확인 ②Termux 적용 가능성을 별도 메모로 보관 ③실측 없이 성능 개선 주장 금지"
-  },
-  {
-   "topic_id": "T6",
-   "title": "«show» 관련 급상승",
-   "velocity_rank": 6,
-   "local_score": 0.187,
+   "topic_id": "T4",
+   "title": "«agent» 관련 급상승",
+   "velocity_rank": 4,
+   "local_score": 0.217,
    "sources": [
     {
      "src": "GitHub",
-     "title": "krisgfx9/Wireless-Device-Battery-Monitor — Show the battery level of wireless mice, headsets, keyboa",
-     "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
-     "score": 0.433
+     "title": "microsoft/FreeHand — The bitter lesson, applied to agent harnesses: preset workflows help weaker mod",
+     "url": "https://github.com/microsoft/FreeHand",
+     "score": 0.575
+    },
+    {
+     "src": "GitHub",
+     "title": "nexu-io/opengame — The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20",
+     "url": "https://github.com/nexu-io/opengame",
+     "score": 0.395
     },
     {
      "src": "HN",
-     "title": "Show HN: I built a game where you are an LLM's subagent",
-     "url": "https://news.ycombinator.com/item?id=50599762",
-     "score": 0.233
+     "title": "ClawDOS – An AI coding agent for DOS",
+     "url": "https://news.ycombinator.com/item?id=50586292",
+     "score": 0.118
     },
     {
      "src": "HN",
-     "title": "Show HN: Drive around my village in 3D",
-     "url": "https://news.ycombinator.com/item?id=50574412",
-     "score": 0.141
+     "title": "Launch HN: StarSling (YC P25) – Self-improving CI for agent-volume repos",
+     "url": "https://news.ycombinator.com/item?id=50536468",
+     "score": 0.082
     },
     {
      "src": "HN",
-     "title": "Show HN: Aircad – Professional drafting and 3D modeling in the browser",
-     "url": "https://news.ycombinator.com/item?id=50441350",
-     "score": 0.083
-    },
-    {
-     "src": "HN",
-     "title": "Show HN: Kapso – Iterative learning from enterprise data",
-     "url": "https://news.ycombinator.com/item?id=50471281",
-     "score": 0.043
+     "title": "Show HN: An agent skill that optimizes code with falsifiable hypotheses",
+     "url": "https://news.ycombinator.com/item?id=50611593",
+     "score": 0.07
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "**사실** — Show HN 묶음에는 사용자가 LLM의 서브에이전트가 되는 게임, 브라우저 3D 모델링 앱, 기업 데이터 학습 도구 등이 포함된다. **해석** — 기능상 하나의 트렌드라기보다 전시 형식이 같은 사례들이며, 서브에이전트 게임만 크루의 에이전트 설명 콘텐츠와 맞닿는다.",
-   "action_plan_3lines": "①서브에이전트 게임을 만화 비유로 보관 ②원작 게임의 표현·화면은 복제하지 않기 ③이번 주 우선 후보에서는 제외"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
-   "topic_id": "T7",
+   "topic_id": "T5",
    "title": "«linux» 관련 급상승",
-   "velocity_rank": 7,
-   "local_score": 0.439,
+   "velocity_rank": 5,
+   "local_score": 0.407,
    "sources": [
     {
      "src": "GitHub",
      "title": "pithings/unkernel — A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a",
      "url": "https://github.com/pithings/unkernel",
-     "score": 0.445
+     "score": 0.428
     },
     {
      "src": "GitHub",
      "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runn",
      "url": "https://github.com/alesha-pro/llm.asm",
-     "score": 0.433
+     "score": 0.418
+    },
+    {
+     "src": "GitHub",
+     "title": "AFK-surf/xnulinux — XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
+     "url": "https://github.com/AFK-surf/xnulinux",
+     "score": 0.376
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "**사실** — unkernel은 WebAssembly로 컴파일한 Linux 커널을, llm.asm은 UEFI 링0 기반 AI OS를 표방한다. **해석** — 커널 수준 실험은 기술 설명 콘텐츠 소재이지만 48시간 안에 크루 운영 자산으로 검증하기에는 범위가 크다.",
-   "action_plan_3lines": "①두 저장소의 주장과 재현 증거를 구분해 보관 ②실제 운영 환경에는 연결하지 않기 ③추후 샌드박스 콘텐츠 소재로만 재검토"
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T6",
+   "title": "«llms» 관련 급상승",
+   "velocity_rank": 6,
+   "local_score": 0.192,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "I'm making LLMs work on small and old devices",
+     "url": "https://news.ycombinator.com/item?id=50468888",
+     "score": 0.354
+    },
+    {
+     "src": "HN",
+     "title": "LLMs can read and write executables byte by byte from a hex dump",
+     "url": "https://news.ycombinator.com/item?id=50546587",
+     "score": 0.288
+    },
+    {
+     "src": "HN",
+     "title": "Porting Rockbox to an undocumented $9 Aliexpress 'YP3' MP3 Player with LLMs",
+     "url": "https://news.ycombinator.com/item?id=50624446",
+     "score": 0.221
+    },
+    {
+     "src": "HN",
+     "title": "Understanding Positional Embeddings in Modern LLMs",
+     "url": "https://news.ycombinator.com/item?id=50506376",
+     "score": 0.126
+    },
+    {
+     "src": "HN",
+     "title": "Harsher on Male? Evaluating LLMs on Gender-Asymmetric Moral Framing in Conflicts",
+     "url": "https://news.ycombinator.com/item?id=50597743",
+     "score": 0.105
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T7",
+   "title": "«show» 관련 급상승",
+   "velocity_rank": 7,
+   "local_score": 0.181,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "krisgfx9/Wireless-Device-Battery-Monitor — Show the battery level of wireless mice, headsets, keyboa",
+     "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+     "score": 0.417
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: I built a game where you are an LLM's subagent",
+     "url": "https://news.ycombinator.com/item?id=50599762",
+     "score": 0.227
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Drive around my village in 3D",
+     "url": "https://news.ycombinator.com/item?id=50574412",
+     "score": 0.138
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Aircad – Professional drafting and 3D modeling in the browser",
+     "url": "https://news.ycombinator.com/item?id=50441350",
+     "score": 0.081
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Kapso – Iterative learning from enterprise data",
+     "url": "https://news.ycombinator.com/item?id=50471281",
+     "score": 0.041
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
   }
  ]
 }

@@ -1,5 +1,5 @@
-# 2026-12-09: tool 54차(GitHub Copilot Fusion GA ⭐5, Google·Kaggle AI 평가 집중과정 ⭐3 — 이월 처리), model 64차(Nano Banana 3 ⭐5, Cohere Transcribe 2/Nano ⭐5) 처리 완료.
+# 2026-12-10: industry 75차(OpenRouter 250조·79% ⭐4, MS RSI·neuralese 규제 촉구 ⭐4, Anthropic 암호 연구 금지 ⭐5 + 12/10 Jevons 균열·OpenAI 자원 실측 병기), tool 55차(Gemini Workspace Minis ⭐4, Google AI Ultra 제3자 에이전트 파일럿 ⭐3) 처리 완료.
 이월 항목 (다음 갱신 대상):
-- industry 후보(75차): OpenRouter State of AI 2026(⭐4 — 에이전트 토큰 79%·주간 250조), Microsoft RSI 규제 촉구·neuralese 경고(⭐4), Anthropic Claude 암호 해석 연구 금지(⭐5), NYC 학교 Google AI 검색 차단(12/08), NVIDIA-Mellanox 베이징 협정(12/08)
-- framework 후보: Gemini mid-conversation instructions(⭐5 — 이미 framework 34차 처리 완료로 표시, 중복 처리 금지), CellGemma(⭐2 — 모델 위키 후보로 계속 이월)
-- tool 후보 참고: vibecoding coral reef(12/08) — 다음 수집 주기에서 카테고리 배정 후 처리
+- model 후보(65차): CellGemma(⭐2 — 계속 이월, model 위키 후보), 12/10 신규 model 후보 확인 필요
+- tool 후보: vibecoding coral reef(12/08, industry 카테고리 확정 — industry 75차 미처리, ⭐2로 계속 이월)
+- 12/10 나머지 industry 레코드는 75차에 병기 처리 완료(Jevons·OpenAI 자원 실측)

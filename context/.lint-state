@@ -1,33 +1,28 @@
 {
-  "lastLint": "2026-12-06",
-  "lastLintEpoch": 1796565600,
+  "lastLint": "2026-12-14",
+  "lastLintEpoch": 1796834400,
   "filesChecked": 5,
   "filesChangedSinceLastLint": [
-    "frameworks-overview.md",
-    "tools-overview.md"
+    "industry-trends.md",
+    "models-overview.md",
+    "tools-overview.md",
+    "research-overview.md"
   ],
-  "totalLinksChecked": 0,
-  "recordLinksChecked": 0,
-  "anchorLinksChecked": 0,
-  "internalFileLinksChecked": 0,
-  "externalLinksChecked": 0,
-  "externalUniqueChecked": 0,
   "criticalFixed": 0,
   "warnings": 2,
   "resolvedWarnings": 1,
   "details": {
     "criticalFixed": [],
     "lintNotes": [
-      "11/29 린트 이후 위키 갱신 2건 (12/6 frameworks 34차·tools 53차) — 변경된 2개 문서 + 전체 7개 활성 문서 상대경로 링크 재검사: 깨진 링크 0건.",
-      "메타데이터 7개 문서 모두 존재, 카테고리 정상 (frameworks/tools/models/research/industry + human-roles 2건 analysis·industry).",
-      "11/23 이후 레코드 반영 재확인: sakana-sawara(models)·claude-code-sabotage-study(research) 위키 반영 확인 — 이전 경고 3건 중 2건 해소. 12/6 수집 3건은 이월 목록에 등록됨(정상 파이프라인)."
+      "12/6 린트 이후 위키 갱신 다수 (12/7~12/14: industry 78차·models 65차·tools 57차·research 36차 등). 활성 7개 문서 메타데이터·카테고리 정상, 상대경로 링크 깨진 것 0건 → 자동 수정 없음, git 커밋 없음.",
+      "레코드 반영: 12/8~12/12 수집 전 건 위키 반영 확인. 12/14 수집 5건은 당일 분으로 다음 갱신 대상 (정상 파이프라인, .wiki-update-pending에 이월 없음)."
     ],
     "warnings": [
-      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 고립 페이지 (5개 활성 위키에서 incoming links 0). 18회 연속 지적, 2026-06-28~ 지속. 병합 후 리다이렉트 링크 추가 권장.",
-      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 내용 중복 — 병합 권장. 18회 연속 지적. 미해결."
+      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 고립 페이지 (5개 활성 위키에서 incoming links 0). 19회 연속 지적, 2026-06-28~ 지속. 병합 후 리다이렉트 링크 추가 권장.",
+      "⚠️ human-roles.md & human-roles-in-agentic-era.md: 내용 중복 — 병합 권장. 19회 연속 지적. 미해결."
     ],
     "resolvedWarnings": [
-      "✅ 11/26~29 수집 3건 위키 미반영 → 2건 반영 확인, 11/26 openai-chat-work-merger만 industry 미반영 (12/6 이월 목록에 industry 후보로 재등록 필요)."
+      "✅ 11/26 openai-chat-work-merger industry 미반영 건: industry 78차 연속 갱신으로 해소됨 (12/12 수집분까지 모두 반영 확인)."
     ]
   }
 }

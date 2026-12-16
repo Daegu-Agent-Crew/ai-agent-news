@@ -1,0 +1,303 @@
+{
+ "generated_at": "2026-12-17",
+ "window_days": 30,
+ "mode": "zero-config-mvp",
+ "topics": [
+  {
+   "topic_id": "T1",
+   "title": "«agents» 관련 급상승",
+   "velocity_rank": 1,
+   "local_score": 0.215,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "wrong-nebula/sculta — A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternativ",
+     "url": "https://github.com/wrong-nebula/sculta",
+     "score": 1.0
+    },
+    {
+     "src": "HN",
+     "title": "LLM agents work for their parent companies, not for you",
+     "url": "https://news.ycombinator.com/item?id=50627340",
+     "score": 0.451
+    },
+    {
+     "src": "HN",
+     "title": "Restricting AI agents in mobile operating systems platforms from capturing data",
+     "url": "https://news.ycombinator.com/item?id=50572348",
+     "score": 0.31
+    },
+    {
+     "src": "HN",
+     "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+     "url": "https://news.ycombinator.com/item?id=50538303",
+     "score": 0.307
+    },
+    {
+     "src": "HN",
+     "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
+     "url": "https://news.ycombinator.com/item?id=50653477",
+     "score": 0.268
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T2",
+   "title": "«open» 관련 급상승",
+   "velocity_rank": 2,
+   "local_score": 0.609,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+     "url": "https://news.ycombinator.com/item?id=50852005",
+     "score": 1.0
+    },
+    {
+     "src": "GitHub",
+     "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice ",
+     "url": "https://github.com/walidboulanouar/freefall",
+     "score": 0.603
+    },
+    {
+     "src": "GitHub",
+     "title": "tiann/iDroid — Open an app. You're in iOS.",
+     "url": "https://github.com/tiann/iDroid",
+     "score": 0.493
+    },
+    {
+     "src": "GitHub",
+     "title": "gary23w/f-ck_data_brokers — f*ck_data_brokers.py is a free, open-source Python script that sends opt",
+     "url": "https://github.com/gary23w/f-ck_data_brokers",
+     "score": 0.339
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T3",
+   "title": "«rust» 관련 급상승",
+   "velocity_rank": 3,
+   "local_score": 0.35,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "rokartur/rscode — Visual Studio Code, rebuilt in Rust",
+     "url": "https://github.com/rokartur/rscode",
+     "score": 0.394
+    },
+    {
+     "src": "GitHub",
+     "title": "nvdriver/nvdriver — Clean-room Rust Linux kernel driver for NVIDIA GPUs (Maxwell through Blackwell) ",
+     "url": "https://github.com/nvdriver/nvdriver",
+     "score": 0.306
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T4",
+   "title": "«llms» 관련 급상승",
+   "velocity_rank": 4,
+   "local_score": 0.129,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "LLMs can read and write executables byte by byte from a hex dump",
+     "url": "https://news.ycombinator.com/item?id=50546587",
+     "score": 0.166
+    },
+    {
+     "src": "HN",
+     "title": "Porting Rockbox to an undocumented $9 Aliexpress 'YP3' MP3 Player with LLMs",
+     "url": "https://news.ycombinator.com/item?id=50624446",
+     "score": 0.127
+    },
+    {
+     "src": "HN",
+     "title": "Way faster lossless compression with LLMs",
+     "url": "https://news.ycombinator.com/item?id=50913660",
+     "score": 0.094
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T5",
+   "title": "«windows» 관련 급상승",
+   "velocity_rank": 5,
+   "local_score": 0.323,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "skuza-oss/vodka — VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt",
+     "url": "https://github.com/skuza-oss/vodka",
+     "score": 0.416
+    },
+    {
+     "src": "GitHub",
+     "title": "LewisOrton/tailremote — The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ",
+     "url": "https://github.com/LewisOrton/tailremote",
+     "score": 0.298
+    },
+    {
+     "src": "GitHub",
+     "title": "mxhm11cr/WSM — Run Mac apps on Windows in their own windows, with Xcode, iOS Simulator and desk",
+     "url": "https://github.com/mxhm11cr/WSM",
+     "score": 0.254
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T6",
+   "title": "«code» 관련 급상승",
+   "velocity_rank": 6,
+   "local_score": 0.131,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+     "url": "https://news.ycombinator.com/item?id=50699217",
+     "score": 0.221
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: An agent skill that optimizes code with falsifiable hypotheses",
+     "url": "https://news.ycombinator.com/item?id=50611593",
+     "score": 0.04
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T7",
+   "title": "«agent» 관련 급상승",
+   "velocity_rank": 7,
+   "local_score": 0.209,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "microsoft/FreeHand — The bitter lesson, applied to agent harnesses: preset workflows help weaker mod",
+     "url": "https://github.com/microsoft/FreeHand",
+     "score": 0.421
+    },
+    {
+     "src": "HN",
+     "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+     "url": "https://news.ycombinator.com/item?id=50869724",
+     "score": 0.299
+    },
+    {
+     "src": "HN",
+     "title": "ClawDOS – An AI coding agent for DOS",
+     "url": "https://news.ycombinator.com/item?id=50586292",
+     "score": 0.068
+    },
+    {
+     "src": "HN",
+     "title": "Launch HN: StarSling (YC P25) – Self-improving CI for agent-volume repos",
+     "url": "https://news.ycombinator.com/item?id=50536468",
+     "score": 0.047
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T8",
+   "title": "«anything» 관련 급상승",
+   "velocity_rank": 8,
+   "local_score": 0.263,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "HKUDS/Game-Anything — Game-Anything: Play Games. Learn Anything",
+     "url": "https://github.com/HKUDS/Game-Anything",
+     "score": 0.269
+    },
+    {
+     "src": "GitHub",
+     "title": "EL4CTEO/fast-anything — Fix the 5% that's slow. Give it the command that feels slow: it profiles the",
+     "url": "https://github.com/EL4CTEO/fast-anything",
+     "score": 0.257
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T9",
+   "title": "«show» 관련 급상승",
+   "velocity_rank": 9,
+   "local_score": 0.094,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "Show HN: I built a game where you are an LLM's subagent",
+     "url": "https://news.ycombinator.com/item?id=50599762",
+     "score": 0.131
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: No Slop UI",
+     "url": "https://news.ycombinator.com/item?id=50865101",
+     "score": 0.123
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Drive around my village in 3D",
+     "url": "https://news.ycombinator.com/item?id=50574412",
+     "score": 0.079
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+     "url": "https://news.ycombinator.com/item?id=50840628",
+     "score": 0.044
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T10",
+   "title": "«beyond» 관련 급상승",
+   "velocity_rank": 10,
+   "local_score": 0.184,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runn",
+     "url": "https://github.com/alesha-pro/llm.asm",
+     "score": 0.292
+    },
+    {
+     "src": "HN",
+     "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+     "url": "https://news.ycombinator.com/item?id=50855968",
+     "score": 0.076
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  }
+ ]
+}

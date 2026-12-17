@@ -48,7 +48,7 @@
    "topic_id": "T2",
    "title": "«open» 관련 급상승",
    "velocity_rank": 2,
-   "local_score": 0.609,
+   "local_score": 0.619,
    "sources": [
     {
      "src": "HN",
@@ -60,19 +60,19 @@
      "src": "GitHub",
      "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice ",
      "url": "https://github.com/walidboulanouar/freefall",
-     "score": 0.603
+     "score": 0.644
     },
     {
      "src": "GitHub",
      "title": "tiann/iDroid — Open an app. You're in iOS.",
      "url": "https://github.com/tiann/iDroid",
-     "score": 0.493
+     "score": 0.492
     },
     {
      "src": "GitHub",
      "title": "gary23w/f-ck_data_brokers — f*ck_data_brokers.py is a free, open-source Python script that sends opt",
      "url": "https://github.com/gary23w/f-ck_data_brokers",
-     "score": 0.339
+     "score": 0.338
     }
    ],
    "polymarket_delta": "",
@@ -83,19 +83,19 @@
    "topic_id": "T3",
    "title": "«rust» 관련 급상승",
    "velocity_rank": 3,
-   "local_score": 0.35,
+   "local_score": 0.351,
    "sources": [
     {
      "src": "GitHub",
      "title": "rokartur/rscode — Visual Studio Code, rebuilt in Rust",
      "url": "https://github.com/rokartur/rscode",
-     "score": 0.394
+     "score": 0.396
     },
     {
      "src": "GitHub",
      "title": "nvdriver/nvdriver — Clean-room Rust Linux kernel driver for NVIDIA GPUs (Maxwell through Blackwell) ",
      "url": "https://github.com/nvdriver/nvdriver",
-     "score": 0.306
+     "score": 0.305
     }
    ],
    "polymarket_delta": "",
@@ -124,7 +124,7 @@
      "src": "HN",
      "title": "Way faster lossless compression with LLMs",
      "url": "https://news.ycombinator.com/item?id=50913660",
-     "score": 0.094
+     "score": 0.095
     }
    ],
    "polymarket_delta": "",
@@ -147,13 +147,13 @@
      "src": "GitHub",
      "title": "LewisOrton/tailremote — The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ",
      "url": "https://github.com/LewisOrton/tailremote",
-     "score": 0.298
+     "score": 0.301
     },
     {
      "src": "GitHub",
      "title": "mxhm11cr/WSM — Run Mac apps on Windows in their own windows, with Xcode, iOS Simulator and desk",
      "url": "https://github.com/mxhm11cr/WSM",
-     "score": 0.254
+     "score": 0.252
     }
    ],
    "polymarket_delta": "",
@@ -185,16 +185,33 @@
   },
   {
    "topic_id": "T7",
-   "title": "«agent» 관련 급상승",
+   "title": "«anything» 관련 급상승",
    "velocity_rank": 7,
-   "local_score": 0.209,
+   "local_score": 0.262,
    "sources": [
     {
      "src": "GitHub",
-     "title": "microsoft/FreeHand — The bitter lesson, applied to agent harnesses: preset workflows help weaker mod",
-     "url": "https://github.com/microsoft/FreeHand",
-     "score": 0.421
+     "title": "HKUDS/Game-Anything — Game-Anything: Play Games. Learn Anything",
+     "url": "https://github.com/HKUDS/Game-Anything",
+     "score": 0.268
     },
+    {
+     "src": "GitHub",
+     "title": "EL4CTEO/fast-anything — Fix the 5% that's slow. Give it the command that feels slow: it profiles the",
+     "url": "https://github.com/EL4CTEO/fast-anything",
+     "score": 0.255
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T8",
+   "title": "«agent» 관련 급상승",
+   "velocity_rank": 8,
+   "local_score": 0.138,
+   "sources": [
     {
      "src": "HN",
      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
@@ -212,29 +229,6 @@
      "title": "Launch HN: StarSling (YC P25) – Self-improving CI for agent-volume repos",
      "url": "https://news.ycombinator.com/item?id=50536468",
      "score": 0.047
-    }
-   ],
-   "polymarket_delta": "",
-   "korean_summary": "",
-   "action_plan_3lines": ""
-  },
-  {
-   "topic_id": "T8",
-   "title": "«anything» 관련 급상승",
-   "velocity_rank": 8,
-   "local_score": 0.263,
-   "sources": [
-    {
-     "src": "GitHub",
-     "title": "HKUDS/Game-Anything — Game-Anything: Play Games. Learn Anything",
-     "url": "https://github.com/HKUDS/Game-Anything",
-     "score": 0.269
-    },
-    {
-     "src": "GitHub",
-     "title": "EL4CTEO/fast-anything — Fix the 5% that's slow. Give it the command that feels slow: it profiles the",
-     "url": "https://github.com/EL4CTEO/fast-anything",
-     "score": 0.257
     }
    ],
    "polymarket_delta": "",
@@ -286,13 +280,13 @@
      "src": "GitHub",
      "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runn",
      "url": "https://github.com/alesha-pro/llm.asm",
-     "score": 0.292
+     "score": 0.291
     },
     {
      "src": "HN",
      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
      "url": "https://news.ycombinator.com/item?id=50855968",
-     "score": 0.076
+     "score": 0.077
     }
    ],
    "polymarket_delta": "",

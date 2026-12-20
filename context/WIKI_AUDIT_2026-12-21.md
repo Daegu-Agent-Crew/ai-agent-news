@@ -28,6 +28,13 @@
 - [모델 위키](wiki/models-overview.md) → [GPT-Live-1.2 수집 기록](records/2026-12-20-openai-gpt-live-1-2.md) → [공식 원문](https://openai.com/index/introducing-gpt-live-1-2/)
 - [도구 위키](wiki/tools-overview.md) → [Intelligent UI 수집 기록](records/2026-12-20-openai-intelligent-ui-engineering.md) → [공식 원문](https://openai.com/index/how-we-built-intelligent-ui/)
 
-첨부 문서는 이 점검 작성 시 전달 실패 상태라 내용을 추측해 포함하지 않았다.
+## 첨부 복구·반영 후 확인
+Discord 원본 메시지에서 첨부 주소를 회수했다. 직접 다운로드는 403, proxy는 415였으나 지원되는 web_fetch 경로에서 HTTP 200·본문 잘림 없음으로 확보했다.
+- 첨부 45개 항목을 45개 모두 [수집 기록](records/2026-12-21-choi-weekly-ai-news-45.md)과 [분야별 위키](wiki/choi-weekly-ai-news-2026-12-21.md)에 반영했다.
+- 모델 15·도구 17·연구 8·산업 5개. 원래 번호와 개별 Threads 주소 45개를 보존했다. 개별 출시·수치·성과는 1차 출처 검증 대기로 표시했다.
+- 모델·도구·연구·산업 위키에 연결했으며, 참조자료 추가일과 이전 정기 갱신일을 구별했다.
+- 주요 개요 위키 5개의 오래된 제목 기간 표기를 “지속 갱신”으로 수정했다. 상단 종합 요약의 전면 재검토까지 완료한 것은 아니다.
+- 반영 후 뉴스 레코드 664개(템플릿 제외), 위키 13개. 기록 lint 검사 665개 error 0, legacy 경고 1,182개 유지.
+
 
 **결론: 최근 뉴스 반영과 게시 상태는 증명할 수 있지만, 오래된 상태 표시와 전체 출처 관리까지 완벽하다고 증명할 수는 없다.**

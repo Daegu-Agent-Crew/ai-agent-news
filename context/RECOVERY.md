@@ -12,3 +12,6 @@
 
 ## 2026-12-20 확인
 공식 OpenAI RSS 및 신규 원문 2건을 web_fetch HTTP 200으로 확보했다. 아침 실패의 외부 서버 내부 원인까지 규명된 것은 아니다. 확인된 결과는 수집 중단→명세 누락→후속 보류였고, 실제 재수집으로 records와 명세를 복구했다. 실행기에는 별도로 480초 고정 제한이 있어 1800초 기본/인자 지정으로 변경했고 subprocess 전달 테스트를 포함한 5개 테스트가 통과했다. 자동 크론 전체의 실행 권한 복구를 뜻하지 않는다.
+
+## Pages 재시도 충돌
+2026-12-20 배포 첫 시도는 서비스의 일반 배포 실패 메시지를 반환했다. 실패 작업 재실행에서는 동일 workflow run 안에 github-pages artifact가 2개 생겨 deploy-pages가 선택을 거부했다. 이는 첫 실패와 구분되는 재시도 장애다. 공식 action 입력을 확인해 upload name과 deploy artifact_name을 모두 github-pages-${{ github.run_attempt }}로 맞췄다. 기존 artifact를 삭제하지 않고 새 실행에서 검증한다. deploy-pages timeout은 1800000ms로 늘렸다. 성공 여부는 실제 workflow 및 Pages PNG 해시 대조로 판정한다.

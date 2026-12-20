@@ -59,6 +59,7 @@ def main():
     p.add_argument('--output', required=True)
     p.add_argument('--request', type=Path, required=True, help='Persist exact request and input hashes')
     p.add_argument('--dry-run', action='store_true')
+    p.add_argument('--timeout', type=int, default=1800, help='Generation wait budget in seconds')
     a = p.parse_args()
     request = prepare(ROOT, a.scene.read_text(), a.output)
     a.request.parent.mkdir(parents=True, exist_ok=True)
@@ -69,7 +70,7 @@ def main():
     target = Path(request['output'])
     if target.exists():
         raise SystemExit('Output exists; choose a new explicit revision path, never silently reuse')
-    result = subprocess.run(request['command'], input=request['prompt'], text=True, timeout=480)
+    result = subprocess.run(request['command'], input=request['prompt'], text=True, timeout=a.timeout)
     if result.returncode:
         raise SystemExit(result.returncode)
     if not target.is_file() or target.stat().st_size < 10000:

@@ -2,6 +2,8 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 
 p = Path(__file__).resolve().parents[1] / 'scripts/generate_picturebook.py'
 spec = importlib.util.spec_from_file_location('picturebook', p)
@@ -19,6 +21,23 @@ class ReferenceContract(unittest.TestCase):
             self.assertIn('not invented branded robot protagonists', r['prompt'])
             self.assertIn('No visual/OCR/QC', r['prompt'])
             self.assertEqual(len(r['reference_sha256']), 64)
+    def test_generation_wait_budget_reaches_subprocess(self):
+        for extra, expected in (([], 1800), (['--timeout', '2400'], 2400)):
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                scene = root / 'scene.md'; scene.write_text('scene')
+                output = root / 'result.png'
+                request = {'output': str(output), 'command': ['fake'], 'prompt': 'test'}
+                def finish(*args, **kwargs):
+                    output.write_bytes(b'\x89PNG\r\n\x1a\n' + b'x' * 10000)
+                    return SimpleNamespace(returncode=0)
+                argv = ['picturebook', '--scene', str(scene), '--output', 'assets/test.png',
+                        '--request', str(root / 'request.json')] + extra
+                with patch('sys.argv', argv), patch.object(m, 'prepare', return_value=request), \
+                     patch.object(m.subprocess, 'run', side_effect=finish) as run:
+                    m.main()
+                    self.assertEqual(run.call_args.kwargs['timeout'], expected)
+
     def test_missing_reference_fails_before_launch(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaisesRegex(ValueError, 'reference PNG'):

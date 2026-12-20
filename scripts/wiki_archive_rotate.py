@@ -17,7 +17,7 @@ WIKI_LINK = re.compile(r"\]\(((?:frameworks-overview|models-overview|research-ov
 def relink(block):
     """archive/ 하위로 옮기므로 상대 링크를 한 단계 올린다."""
     block = WIKI_LINK.sub(r"](../\1", block)
-    return block.replace("](../records/", "](../../records/")
+    return block.replace("](../records/", "](../../records/").replace("](archive/", "](")
 
 for name in FILES:
     path = os.path.join(WIKI, name)

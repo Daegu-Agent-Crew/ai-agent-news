@@ -1875,7 +1875,7 @@ Bland Tofu-1(캐스케이드 없는 전이중 음성-음성, 자체 보고 92% A
 1. **세대마다 인하**: 32차→35차→55차로 이어지는 인하 패턴이 프런티어 기본값으로 정착 — '능력당 비용' 축(24차)의 완성형에 근접
 2. **환각의 잔존**: 지능 지수 상승과 환각률 55~59%가 공존 — 검증 계층([도구 44차](../tools-overview.md) 멀티에이전트 교차 검증)의 수요가 커지는 근거
 
-> 💡 **종합 교차 참조**: [도구 44차](../tools-overview.md) Gemini Tasks·Perplexity Multiagent(판단·검증 수요)와 교차. [모델 32·35차](archive/models-overview-archive.md) 가격 인하 축. 관전점(숙제 이어짐)
+> 💡 **종합 교차 참조**: [도구 44차](../tools-overview.md) Gemini Tasks·Perplexity Multiagent(판단·검증 수요)와 교차. [모델 32·35차](models-overview-archive.md) 가격 인하 축. 관전점(숙제 이어짐)
 
 ### 55차 갱신 요약
 GPT-6.2 Astra(20% 인하·입력 $8/출력 $40)와 Sol($2/$10)로 프런티어의 세대별 가격 인하가 상수가 되고, 환각률 55~59%가 남은 관문임을 확인한 55차다.

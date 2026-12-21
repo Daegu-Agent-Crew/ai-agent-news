@@ -223,3 +223,11 @@ OpenAI는 GPT-Live-1.2가 듣기·말하기·보기를 동시에 처리하며 AP
 - 범위: Gemini Helium, GPT-Live-1.2, Gemini Live Duplex 1, Muse Glimmer 1.5, DeepSeek V4.1-Flash-1214, Inkling Interaction, Mistral Nano·Flash, Gemini Titanium, DeepMind 생의학 임베딩, Physical Intelligence π₁, Muse Realtime Voice API, Gemini Decision 2, Nemotron 3.5 Decision 8B, Perplexity Hydra 1 Flash, Cohere Parse 5.1.
 - 근거: [첨부 기반 기록](../records/2026-12-21-choi-weekly-ai-news-45.md). 회사·게시자의 주장과 자체 평가이며 개별 성과의 독립 검증은 남아 있다.
 - 편집 원칙: 기존 원문 확인 기사와 미검증 요약을 구별하며, 이 자료만으로 본문 종합 판단을 갱신하지 않는다.
+
+
+## 2026-12-21 주간 미수집 보충
+
+당일 발표가 아니라 12월 15~17일 공식 발표의 보충 수집이다. 공급자 주장이며 성능을 독립 재현하지 않았다.
+
+- [[주간 보충] Mistral 5 Nano·Flash 프리뷰 공개](../records/2026-12-21-mistral-5-preview.md) — Mistral은 NVIDIA와 협력한 Mistral 5 Nano·Flash 프리뷰를 발표했다. 두 모델은 수정 MIT 기반의 별도 라이선스를 적용하며, 모든 상업 이용이 무조건 무료인 것은 아니다.
+- [[주간 보충] Google, 의료 데이터용 EmbeddingGemma 공개](../records/2026-12-21-google-embeddinggemma-biomed.md) — Google은 의료 영상·임상 텍스트·단일세포 데이터를 공통 임베딩 공간에 연결하는 EmbeddingGemma for Biomedicine을 공개했다. 로컬 검색·분류·RAG를 위한 개발 도구이며, 소개된 데모는 승인된 완제품이 아니다.

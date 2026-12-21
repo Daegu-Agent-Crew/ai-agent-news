@@ -194,3 +194,10 @@ OpenAI는 Intelligent UI에 새로운 응답 형식, 서버 컴파일러, 클라
 - 범위: Skydive 운영체제 확대, Gemini 개인 에이전트, Muse Image 2·Video 2, Seedance 2.6, Claude 실시간 통역·음성 입력, Rattle 연구용 언어, 네이버 버드, Dot 애플워치 확장, Claude 휴대폰 위젯, Lyria 4, Suno v6.1, Kling 4.5 프리뷰, Eleven Dubbing v2.5, Gemini Notebook, Sakana Code·Fugu Max v2, Grok Build 클라우드 맥, Claude Outlook·Word.
 - 근거: [첨부 기반 기록](../records/2026-12-21-choi-weekly-ai-news-45.md). 회사·게시자의 주장과 자체 평가이며 개별 성과의 독립 검증은 남아 있다.
 - 편집 원칙: 기존 원문 확인 기사와 미검증 요약을 구별하며, 이 자료만으로 본문 종합 판단을 갱신하지 않는다.
+
+
+## 2026-12-21 주간 미수집 보충
+
+당일 발표가 아니라 12월 15~17일 공식 발표의 보충 수집이다. 공급자 주장이며 성능을 독립 재현하지 않았다.
+
+- [[주간 보충] Google Flow, 다단계 영상 제작 에이전트 조기 제공](../records/2026-12-21-google-flow-agent-preview.md) — Google은 최대 60초 멀티샷 영상의 기획·생성·평가·편집을 지원하는 Flow 에이전트를 발표했다. 대상은 자격을 갖춘 Google AI Ultra 구독자의 데스크톱 웹 조기 접근이며 전면 출시가 아니다.

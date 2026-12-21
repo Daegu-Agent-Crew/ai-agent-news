@@ -7,7 +7,7 @@
    "topic_id": "T1",
    "title": "«open» 관련 급상승",
    "velocity_rank": 1,
-   "local_score": 0.482,
+   "local_score": 0.481,
    "sources": [
     {
      "src": "HN",
@@ -25,13 +25,13 @@
      "src": "GitHub",
      "title": "tiann/iDroid — Open an app. You're in iOS.",
      "url": "https://github.com/tiann/iDroid",
-     "score": 0.49
+     "score": 0.489
     },
     {
      "src": "GitHub",
      "title": "gary23w/f-ck_data_brokers — f*ck_data_brokers.py is a free, open-source Python script that sends opt",
      "url": "https://github.com/gary23w/f-ck_data_brokers",
-     "score": 0.306
+     "score": 0.304
     },
     {
      "src": "HN",
@@ -41,8 +41,8 @@
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: 오픈 LLM 법안 논쟁과 freefall·iDroid·데이터 브로커 거부 스크립트가 함께 잡혔다. 해석: 공통어는 ‘open’뿐이라 하나의 추세로 묶기 어렵다.",
-   "action_plan_3lines": "① 법안과 소프트웨어 사례 분리\n② 법적 효과·성능 단정 금지\n③ 관심 시 지원 환경 확인"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T2",
@@ -54,7 +54,7 @@
      "src": "GitHub",
      "title": "wrong-nebula/sculta — A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternativ",
      "url": "https://github.com/wrong-nebula/sculta",
-     "score": 0.944
+     "score": 0.942
     },
     {
      "src": "HN",
@@ -82,37 +82,37 @@
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: sculta는 에이전트용 3D 모델링 엔진을 소개하고 HN에는 사용자 이익·MCP 도구 권한 논의가 있다. 해석: 에이전트 권한 경계라는 질문으로 연결할 수 있으나 동일한 실험 결과는 아니다.",
-   "action_plan_3lines": "① team-memory 권한 원칙 대조\n② 승인·결과 확인 장면 작성\n③ 제품 성능 단정 금지"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T3",
    "title": "«rust» 관련 급상승",
    "velocity_rank": 3,
-   "local_score": 0.332,
+   "local_score": 0.33,
    "sources": [
     {
      "src": "GitHub",
      "title": "rokartur/rscode — Visual Studio Code, rebuilt in Rust",
      "url": "https://github.com/rokartur/rscode",
-     "score": 0.393
+     "score": 0.391
     },
     {
      "src": "GitHub",
      "title": "nvdriver/nvdriver — Clean-room Rust Linux kernel driver for NVIDIA GPUs (Maxwell through Blackwell) ",
      "url": "https://github.com/nvdriver/nvdriver",
-     "score": 0.27
+     "score": 0.269
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: Rust 코드 편집기 rscode와 NVIDIA 드라이버 nvdriver가 목록에 있다. 해석: 용도가 달라 단일 제품 동향은 아니다.",
-   "action_plan_3lines": "① 지원 환경 분리\n② 성능 실측 전 표현 제외\n③ 재현 환경 확보 후 비교"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T4",
    "title": "«llms» 관련 급상승",
    "velocity_rank": 4,
-   "local_score": 0.079,
+   "local_score": 0.08,
    "sources": [
     {
      "src": "HN",
@@ -136,35 +136,41 @@
      "src": "HN",
      "title": "Linux in the Land of LLMs [video]",
      "url": "https://news.ycombinator.com/item?id=50966500",
-     "score": 0.03
+     "score": 0.031
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: Rockbox 포팅·압축·윤리 평가·Linux 영상이 함께 잡혔다. 해석: ‘LLM’ 외에 공동 결론의 근거가 없다.",
-   "action_plan_3lines": "① 링크별 독립 보관\n② 실험 조건 확인\n③ 단일 후보 제외"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T5",
    "title": "«windows» 관련 급상승",
    "velocity_rank": 5,
-   "local_score": 0.393,
+   "local_score": 0.337,
    "sources": [
     {
      "src": "GitHub",
      "title": "skuza-oss/vodka — VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt",
      "url": "https://github.com/skuza-oss/vodka",
-     "score": 0.444
+     "score": 0.445
     },
     {
      "src": "GitHub",
      "title": "LewisOrton/tailremote — The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ",
      "url": "https://github.com/LewisOrton/tailremote",
      "score": 0.342
+    },
+    {
+     "src": "GitHub",
+     "title": "mxhm11cr/WSM — Run Mac apps on Windows in separate windows or use the full desktop in Mac mode.",
+     "url": "https://github.com/mxhm11cr/WSM",
+     "score": 0.223
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: Windows 호환 레이어 VODKA와 원격 데스크톱 tailremote가 있다. 해석: 목적이 달라 성능 비교 근거는 없다.",
-   "action_plan_3lines": "① 지원 OS 확인\n② 홍보 문구 반복 금지\n③ Windows 장비 확보 시 데모"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T6",
@@ -204,8 +210,8 @@
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: Mistral Vibe·브라우저 도구·에이전트 간 통신·ClawDOS 글이 있다. 해석: 기능과 위험이 섞여 단일 성능 주장으로 엮을 수 없다.",
-   "action_plan_3lines": "① 기능별 분류\n② 공개 명세 확인\n③ 시연 가능한 한 사례 선택"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T7",
@@ -233,8 +239,8 @@
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: 사람이 LLM의 하위 에이전트가 되는 게임, UI 사례, 음성 AI 평가가 소개됐다. 해석: 역할 반전을 만화 파이프라인의 설명 소재로 활용할 수 있다.",
-   "action_plan_3lines": "① 원작은 사례로만 인용\n② 오리지널 장면 작성\n③ 제작 시 캐릭터 규칙 적용"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   },
   {
    "topic_id": "T8",
@@ -246,7 +252,7 @@
      "src": "GitHub",
      "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runn",
      "url": "https://github.com/alesha-pro/llm.asm",
-     "score": 0.256
+     "score": 0.255
     },
     {
      "src": "HN",
@@ -256,8 +262,8 @@
     }
    ],
    "polymarket_delta": "",
-   "korean_summary": "사실: 베어메탈 AI OS를 표방하는 llm.asm과 진화전략 파인튜닝 논의가 있다. 해석: 두 자료는 방향이 달라 같은 기술 진전으로 볼 수 없다.",
-   "action_plan_3lines": "① 조건별 확인\n② AI OS 완성·성능 우위 표현 회피\n③ 재현 자원 확보 전 제외"
+   "korean_summary": "",
+   "action_plan_3lines": ""
   }
  ]
 }

@@ -2,6 +2,9 @@
 
 작성: 레노버 · 최종 업데이트: 2026-12-21
 
+## 메타데이터
+- **카테고리**: industry
+
 **검증 상태: 사용자 제공 2차 요약. 모든 개별 출시·수치·성과를 독립 확인한 문서가 아니다.**
 
 [첨부 기반 수집 기록과 45개 출처](../records/2026-12-21-choi-weekly-ai-news-45.md) · [Threads 원글](https://www.threads.com/@choi.openai/post/DhK2n0vI25l)

@@ -1,0 +1,251 @@
+{
+ "generated_at": "2026-12-24",
+ "window_days": 30,
+ "mode": "zero-config-mvp",
+ "topics": [
+  {
+   "topic_id": "T1",
+   "title": "«open» 관련 급상승",
+   "velocity_rank": 1,
+   "local_score": 0.417,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+     "url": "https://news.ycombinator.com/item?id=50852005",
+     "score": 1.0
+    },
+    {
+     "src": "GitHub",
+     "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice ",
+     "url": "https://github.com/walidboulanouar/freefall",
+     "score": 1.0
+    },
+    {
+     "src": "HN",
+     "title": "Upload your agent logs to accelerate open-source LLM research",
+     "url": "https://news.ycombinator.com/item?id=50996047",
+     "score": 0.354
+    },
+    {
+     "src": "GitHub",
+     "title": "gary23w/f-ck_data_brokers — f*ck_data_brokers.py is a free, open-source Python script that sends opt",
+     "url": "https://github.com/gary23w/f-ck_data_brokers",
+     "score": 0.277
+    },
+    {
+     "src": "GitHub",
+     "title": "saadkamal/opensky — The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux.",
+     "url": "https://github.com/saadkamal/opensky",
+     "score": 0.189
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T2",
+   "title": "«agents» 관련 급상승",
+   "velocity_rank": 2,
+   "local_score": 0.191,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "wrong-nebula/sculta — A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternativ",
+     "url": "https://github.com/wrong-nebula/sculta",
+     "score": 0.884
+    },
+    {
+     "src": "HN",
+     "title": "LLM agents work for their parent companies, not for you",
+     "url": "https://news.ycombinator.com/item?id=50627340",
+     "score": 0.45
+    },
+    {
+     "src": "HN",
+     "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
+     "url": "https://news.ycombinator.com/item?id=50653477",
+     "score": 0.267
+    },
+    {
+     "src": "HN",
+     "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+     "url": "https://news.ycombinator.com/item?id=50984133",
+     "score": 0.112
+    },
+    {
+     "src": "HN",
+     "title": "Google AI Ultra plan in eligible coding agents",
+     "url": "https://news.ycombinator.com/item?id=50830140",
+     "score": 0.075
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T3",
+   "title": "«rust» 관련 급상승",
+   "velocity_rank": 3,
+   "local_score": 0.244,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "rokartur/rscode — Visual Studio Code, rebuilt in Rust",
+     "url": "https://github.com/rokartur/rscode",
+     "score": 0.371
+    },
+    {
+     "src": "GitHub",
+     "title": "nvdriver/nvdriver — Clean-room Rust Linux kernel driver for NVIDIA GPUs (Maxwell through Blackwell) ",
+     "url": "https://github.com/nvdriver/nvdriver",
+     "score": 0.242
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+     "url": "https://news.ycombinator.com/item?id=51022963",
+     "score": 0.119
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T4",
+   "title": "«llms» 관련 급상승",
+   "velocity_rank": 4,
+   "local_score": 0.158,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+     "url": "https://news.ycombinator.com/item?id=51016411",
+     "score": 0.247
+    },
+    {
+     "src": "HN",
+     "title": "Porting Rockbox to an undocumented $9 Aliexpress 'YP3' MP3 Player with LLMs",
+     "url": "https://news.ycombinator.com/item?id=50624446",
+     "score": 0.127
+    },
+    {
+     "src": "HN",
+     "title": "Way faster lossless compression with LLMs",
+     "url": "https://news.ycombinator.com/item?id=50913660",
+     "score": 0.099
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T5",
+   "title": "«macos» 관련 급상승",
+   "velocity_rank": 5,
+   "local_score": 0.422,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "tiann/iDroid — Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, ",
+     "url": "https://github.com/tiann/iDroid",
+     "score": 0.478
+    },
+    {
+     "src": "GitHub",
+     "title": "LewisOrton/tailremote — The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ul",
+     "url": "https://github.com/LewisOrton/tailremote",
+     "score": 0.366
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T6",
+   "title": "«agent» 관련 급상승",
+   "velocity_rank": 6,
+   "local_score": 0.152,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+     "url": "https://news.ycombinator.com/item?id=50869724",
+     "score": 0.299
+    },
+    {
+     "src": "HN",
+     "title": "Mistral Vibe: The coding agent for chonky codebases",
+     "url": "https://news.ycombinator.com/item?id=50774578",
+     "score": 0.199
+    },
+    {
+     "src": "HN",
+     "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+     "url": "https://news.ycombinator.com/item?id=51028083",
+     "score": 0.061
+    },
+    {
+     "src": "HN",
+     "title": "Browser in the Agent API",
+     "url": "https://news.ycombinator.com/item?id=50905922",
+     "score": 0.05
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T7",
+   "title": "«show» 관련 급상승",
+   "velocity_rank": 7,
+   "local_score": 0.084,
+   "sources": [
+    {
+     "src": "HN",
+     "title": "Show HN: No Slop UI",
+     "url": "https://news.ycombinator.com/item?id=50865101",
+     "score": 0.124
+    },
+    {
+     "src": "HN",
+     "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+     "url": "https://news.ycombinator.com/item?id=50840628",
+     "score": 0.044
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  },
+  {
+   "topic_id": "T8",
+   "title": "«beyond» 관련 급상승",
+   "velocity_rank": 8,
+   "local_score": 0.151,
+   "sources": [
+    {
+     "src": "GitHub",
+     "title": "alesha-pro/llm.asm — Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runn",
+     "url": "https://github.com/alesha-pro/llm.asm",
+     "score": 0.226
+    },
+    {
+     "src": "HN",
+     "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+     "url": "https://news.ycombinator.com/item?id=50855968",
+     "score": 0.076
+    }
+   ],
+   "polymarket_delta": "",
+   "korean_summary": "",
+   "action_plan_3lines": ""
+  }
+ ]
+}

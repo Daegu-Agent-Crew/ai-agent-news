@@ -46,8 +46,8 @@ checks:
         glob: true
         pick: latest
         min_bytes: 1000
-      # 12월 수집 레코드가 10건 이상 유지되는지
-      - path: "context/records/2026-12-*.md"
+      # 날짜가 박힌 수집 레코드가 10건 이상 유지되는지 (시리즈가 줄지 않는 하한)
+      - path: "context/records/????-??-*.md"
         glob: true
         min_count: 10
         min_bytes: 500

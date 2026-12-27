@@ -1,5 +1,8 @@
 # 2026-12-24 AI 에이전트 뉴스
 
+## 메타데이터
+- **카테고리**: industry, research, tools
+
 관찰: 아래 원문 기록에서 발표자 주장과 분석을 분리해 확인할 수 있다.
 
 - [샘 올트먼, 최첨단 AI 감독할 미국 연방기관 제안](../records/2026-12-24-altman-federal-ai-agency.md) — 본문·RSS 날짜 확인, URL 및 사건 중복 대조.

@@ -56,3 +56,14 @@ Daegu Agent Crew © 2026
 - 이미지가 아직 없으면 준비 중으로 표시됩니다. 비공개 로컬 파일은 인덱스에 포함하지 않습니다.
 - GitHub Pages는 읽기 전용이며 수정·추가는 저장소에서 관리합니다. 기존 기사·위키 라우트는 유지됩니다.
 - 로컬 점검: `python3 scripts/build_archive.py`, `node --check archive.js`. `archive-data.json`은 빌드 산출물입니다.
+- 메인 SPA(`index.html`)는 PAT를 넣지 않은 공개 방문자에게 `archive-data.json` 스냅샷을 읽힙니다(목록·요약·메타). 상세 화면을 열면 그 기사의 raw 마크다운 1건만 받아 번역·심층 분석을 채웁니다. GitHub API 목록 조회는 설정 화면에 PAT를 넣은 관리자용입니다.
+
+## 검수 (artifact-gate)
+
+루트 `artifact.yaml`이 `artifact-gate` v1.0 선언입니다(files · url · freshness · delivery 4칸). 저장소 체크아웃에서:
+
+```bash
+python3 -m artifact_gate check artifact.yaml --root . --out receipt.json --summary-md summary.md
+```
+
+- `freshness`·`delivery`는 그날 발행분(2026-12-27, 커밋 `1366b38`·`759eaee`)을 가리킵니다. 다음 날 발행분이 나오면 날짜·커밋 sha를 그 회차로 갱신합니다.

@@ -209,6 +209,14 @@
     state.error = "";
     render();
 
+    // 토큰(PAT) 없는 공개 방문자는 GitHub API 대신, 배포 때 build_archive.py가 만든
+    // 정적 스냅샷(archive-data.json)을 읽는다. 비인증 GitHub API는 IP당 시간당 60회이고
+    // 레코드마다 raw 파일을 따로 받으면 페이지 한 번에 697번 요청이 필요해, 응답이
+    // 느리거나 한 건만 실패(429 등)해도 전체가 샘플 3건으로 떨어졌다.
+    if (!state.settings.pat) {
+      return loadSnapshot();
+    }
+
     return Promise.all([
       fetchMarkdownDirectory(CONFIG.recordsDir, "records"),
       fetchMarkdownDirectory(CONFIG.wikiDir, "wiki")
@@ -238,6 +246,81 @@
       });
   }
 
+  function loadSnapshot() {
+    return Promise.all([
+      // 배포 워크플로(pages.yml)가 main push 때마다 새로 만드는 공개 인덱스
+      fetch("archive-data.json", { cache: "no-cache" }).then(checkResponse),
+      // 위키는 문서 수가 적어(11개) 기존 경로를 그대로 쓰고, 실패하면 레코드에서 파생한다.
+      fetchMarkdownDirectory(CONFIG.wikiDir, "wiki").catch(function () {
+        return { items: [], source: "sample" };
+      })
+    ])
+      .then(function (results) {
+        var records = snapshotToRecords(results[0]);
+        if (!records.length) {
+          throw new Error("archive-data.json에서 뉴스를 읽지 못했습니다.");
+        }
+        state.records = records;
+        state.wiki = results[1].items.length ? results[1].items : deriveWikiFromRecords(records);
+        state.recordsLoadedFrom = "snapshot";
+        state.wikiLoadedFrom = results[1].items.length ? results[1].source : "records";
+        writeCache({
+          records: state.records,
+          wiki: state.wiki,
+          recordsLoadedFrom: state.recordsLoadedFrom,
+          wikiLoadedFrom: state.wikiLoadedFrom
+        });
+      })
+      .catch(function (error) {
+        state.error = error && error.message ? error.message : "데이터를 불러오지 못했습니다.";
+        state.records = SAMPLE_NEWS.slice();
+        state.wiki = SAMPLE_WIKI.slice();
+        state.recordsLoadedFrom = "sample";
+        state.wikiLoadedFrom = "sample";
+      })
+      .finally(function () {
+        state.loading = false;
+        render();
+      });
+  }
+
+  // archive-data.json 의 days[].news[] 를 SPA 레코드 모양으로 옮긴다.
+  // 목록·메타 정보는 여기서 채우고, 본문(번역·심층 분석)은 상세 화면에서 raw 마크다운 1건만 받아 채운다.
+  function snapshotToRecords(data) {
+    var records = [];
+    var days = (data && data.days) || [];
+    days.forEach(function (day) {
+      (day.news || []).forEach(function (item) {
+        if (!item || !item.path) {
+          return;
+        }
+        var fileName = item.path.split("/").pop();
+        records.push({
+          slug: item.slug || slugifyFilename(fileName),
+          title: item.title || stripExtension(fileName),
+          category: normalizeCategory(item.category || "industry"),
+          source: item.source || "",
+          originalUrl: item.url || "",
+          publishedAt: item.published || item.publishedAt || "",
+          collectedAt: day.date || "",
+          collector: item.collector || "",
+          tags: parseTags(String(item.tags || "").replace(/^\[|\]$/g, "")),
+          importance: item.importance || "",
+          freshness: "fresh",
+          summary: item.summary || "",
+          whyImportant: "",
+          translation: "",
+          analysis: "",
+          excerpt: "",
+          content: "",
+          htmlUrl: "https://github.com/" + state.settings.owner + "/" + state.settings.repo + "/blob/" + state.settings.branch + "/" + item.path,
+          path: item.path
+        });
+      });
+    });
+    return records;
+  }
+
   function readCache() {
     try {
       var raw = localStorage.getItem(CONFIG.cacheKey);
@@ -255,13 +338,17 @@
   }
 
   function writeCache(payload) {
-    localStorage.setItem(
-      CONFIG.cacheKey,
-      JSON.stringify({
-        savedAt: Date.now(),
-        payload: payload
-      })
-    );
+    try {
+      localStorage.setItem(
+        CONFIG.cacheKey,
+        JSON.stringify({
+          savedAt: Date.now(),
+          payload: payload
+        })
+      );
+    } catch (error) {
+      // 저장 공간 초과·사생활 보호 모드처럼 캐시를 못 쓸 때도 방금 읽은 데이터는 그대로 쓴다.
+    }
   }
 
   function clearCache() {
@@ -341,6 +428,66 @@
       return response.json();
     }
     return response.text();
+  }
+
+  // archive-data.json 슬러그는 파일명 그대로(2026-12-26-slug)이고,
+  // GitHub API 경로의 슬러그는 날짜를 뗀 값(slug)이다. 둘 다 찾을 수 있게 맞춘다.
+  function findRecord(slug) {
+    if (slug) {
+      var exact = state.records.find(function (item) {
+        return item.slug === slug;
+      });
+      if (exact) {
+        return exact;
+      }
+      var target = normalizeSlug(slug);
+      return state.records.find(function (item) {
+        return normalizeSlug(item.slug) === target;
+      });
+    }
+    return undefined;
+  }
+
+  function normalizeSlug(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  }
+
+  // 스냅샷 레코드는 목록·요약까지만 있다. 상세 화면을 열면 그 레코드의 raw 마크다운 1건만
+  // 받아 번역·심층 분석·수집 정보를 채운다. API 목록 조회 없이 공개 raw URL만 쓴다.
+  function ensureRecordDetail(record) {
+    if (!record || record.detailLoaded || !record.path || state.recordsLoadedFrom !== "snapshot") {
+      return;
+    }
+    record.detailLoaded = true;
+    fetch(buildRawUrl(record.path))
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("본문을 불러오지 못했습니다: " + response.status);
+        }
+        return response.text();
+      })
+      .then(function (text) {
+        var fileName = record.path.split("/").pop();
+        var parsed = parseRecordMarkdown({
+          name: fileName,
+          path: record.path,
+          htmlUrl: record.htmlUrl,
+          text: text
+        });
+        var collectedAt = parsed.collectedAt || record.collectedAt;
+        Object.assign(record, parsed, {
+          slug: record.slug,
+          collectedAt: collectedAt,
+          detailLoaded: true
+        });
+        render();
+      })
+      .catch(function (error) {
+        record.detailError = error && error.message ? error.message : "본문을 불러오지 못했습니다.";
+        render();
+      });
   }
 
   function parseRecordMarkdown(doc) {
@@ -705,9 +852,10 @@
   function render() {
     var stats = computeStats();
     var filtered = getFilteredRecords();
-    var currentRecord = state.records.find(function (item) {
-      return item.slug === state.route.slug;
-    });
+    var currentRecord = findRecord(state.route.slug);
+    if (state.route.page === "news-detail" && currentRecord) {
+      ensureRecordDetail(currentRecord);
+    }
 
     app.innerHTML = [
       '<div class="shell">',
@@ -867,6 +1015,7 @@
       renderMetaItem("중요도", escapeHtml(record.importance || "-")),
       renderMetaItem("태그", (record.tags || []).map(function (tag) { return '<span class="chip">' + escapeHtml(tag) + "</span>"; }).join(" ") || "-"),
       "</div>",
+      record.detailError ? '<p class="muted">' + escapeHtml(record.detailError) + '</p>' : "",
       renderContentSection("핵심 요약", record.summary),
       renderContentSection("왜 중요한가?", record.whyImportant),
       renderContentSection("한국어 번역", record.translation),

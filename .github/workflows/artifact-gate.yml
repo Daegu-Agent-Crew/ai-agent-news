@@ -1,0 +1,25 @@
+name: artifact-gate
+
+# artifact-gate 자동 검수 — 공개 재사용 워크플로를 호출한다.
+# 선언: 저장소 루트 artifact.yaml (schema_version 1.0)
+# 큰 저장소라 shallow(1) + sparse-checkout으로 필요한 경로만 받는다.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  artifact-gate:
+    uses: Daegu-Agent-Crew/artifact-gate/.github/workflows/artifact-gate.yml@main
+    with:
+      artifact_path: artifact.yaml
+      upload_artifact: true
+      fetch_depth: 1
+      sparse_checkout: |
+        context/records
+        context/briefings
+        context/wiki

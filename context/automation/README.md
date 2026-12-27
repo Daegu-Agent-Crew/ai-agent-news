@@ -20,6 +20,7 @@ not a successful conversational answer explaining a failure.
   `--verify-only` deliberately checks an already completed run; normal scheduled
   jobs must not use it.
 - No visual/OCR/quality gate or quality regeneration is introduced.
+- The daily character sheet quality record (`scripts/character_quality_log.py`, `context/forecasts/character-quality/`) is a non-blocking post-generation log added by the 2026-12-28 user instruction. It is not part of this cron success gate and never triggers regeneration or delays delivery.
 - Missing today's specification is a failure, not a reuse of yesterday's image.
 - A recovery `--date` / `--news-name` must be removed after the manual test;
   the daily schedule then resolves its own KST date.

@@ -1,0 +1,131 @@
+# artifact-gate 검수 선언 — ai-agent-news (schema_version "1.0" 고정)
+# 검수 대상: 매일의 AI — 뉴스·그림책 아카이브(GitHub Pages)의 2026-12-27 판.
+# 기준: 2026-12-27 main(759eaee) · GitHub Pages.
+# 실행 예 (ai-agent-news 체크아웃 안에서, artifact-gate 체크아웃 경로를 PYTHONPATH로):
+#   python3 -m artifact_gate check artifact.yaml --root . \
+#       --out receipt.json --summary-md summary.md
+schema_version: "1.0"
+name: ai-agent-news
+title: "ai-agent-news — 매일의 AI (뉴스·그림책 아카이브)"
+description: "AI 에이전트 뉴스 수집·위키·그림책을 날짜별로 보는 GitHub Pages 아카이브 (무토큰 공개 SPA는 archive-data.json 스냅샷을 읽는다)"
+repo: Daegu-Agent-Crew/ai-agent-news
+artifact_type: B
+url: https://daegu-agent-crew.github.io/ai-agent-news/archive.html
+
+checks:
+  files:
+    items:
+      - path: README.md
+        min_bytes: 500
+      - path: index.html
+        min_bytes: 500
+        must_contain:
+          - "</html>"
+          - "app.js"
+      # 무토큰 공개 방문자는 GitHub API 대신 이 정적 스냅샷을 읽는다(회귀 방지).
+      - path: app.js
+        min_bytes: 5000
+        must_contain:
+          - "archive-data.json"
+          - "loadSnapshot"
+      - path: archive.html
+        min_bytes: 1000
+        must_contain: "archive.js"
+      - path: archive.js
+        min_bytes: 1000
+        must_contain: "archive-data.json"
+      - path: context/records/2026-12-27-medical-advice-resistance.md
+        min_bytes: 500
+      - path: context/records/2026-12-27-things-mcp-beta.md
+        min_bytes: 500
+      - path: context/briefings/2026-12-27.md
+        min_bytes: 1000
+      # 12월 수집 레코드가 10건 이상 유지되는지
+      - path: "context/records/2026-12-*.md"
+        glob: true
+        min_count: 10
+        min_bytes: 500
+
+  url:
+    timeout_seconds: 20
+    urls:
+      - url: https://daegu-agent-crew.github.io/ai-agent-news/archive.html
+        expect_status: 200
+        min_bytes: 1500
+        content_type: text/html
+        must_contain: "매일의 AI"
+      - url: https://daegu-agent-crew.github.io/ai-agent-news/
+        expect_status: 200
+        min_bytes: 500
+        content_type: text/html
+        must_contain: "app.js"
+      - url: https://daegu-agent-crew.github.io/ai-agent-news/archive-data.json
+        expect_status: 200
+        min_bytes: 100000
+        content_type: application/json
+        must_contain: '"date": "2026-12-27"'
+      - url: https://daegu-agent-crew.github.io/ai-agent-news/assets/news-digest-2026-12-27.png
+        expect_status: 200
+        min_bytes: 500000
+        content_type: image/png
+      - url: https://daegu-agent-crew.github.io/ai-agent-news/assets/future-digest-2026-12-27.png
+        expect_status: 200
+        min_bytes: 500000
+        content_type: image/png
+
+  freshness:
+    # 매일 발행 → 하루(24h)에 약간의 여유를 둔 26시간
+    max_age_hours: 26
+    mode: all
+    sources:
+      # Pages 공개 인덱스의 갱신 시각
+      - type: json_timestamp
+        url: https://daegu-agent-crew.github.io/ai-agent-news/archive-data.json
+        pointer: /updatedAt
+      # 오늘 수집 레코드 파일명 날짜
+      - type: filename_date
+        path: context/records/2026-12-27-things-mcp-beta.md
+        timezone: "+09:00"
+      # 저녁 브리핑 내부의 발행시각 필드
+      - type: text_date
+        path: context/briefings/2026-12-27.md
+        regex: "^발행시각:\\s*(\\S+)$"
+
+  delivery:
+    mode: all
+    on_missing: FAIL
+    evidence:
+      # 12-27 저녁 브리핑을 main에 넣은 커밋
+      - type: commit
+        repo: Daegu-Agent-Crew/ai-agent-news
+        sha: 1366b38a50bee6bc8eb258b3af1203a947b8749c
+        branch: main
+        path: context/briefings/2026-12-27.md
+      # 현재 main 최신 커밋(위키 린트)과 그 배포 워크플로 성공
+      - type: commit
+        repo: Daegu-Agent-Crew/ai-agent-news
+        sha: 759eaee63663fffa9228bfa84831da3cd9dfce35
+        branch: main
+        path: context/wiki/2026-12-27-agent-safety-productivity.md
+      - type: workflow_run
+        repo: Daegu-Agent-Crew/ai-agent-news
+        workflow: Publish news and picture books
+        sha: 759eaee63663fffa9228bfa84831da3cd9dfce35
+        conclusion: success
+      # Pages 공개 인덱스에 오늘 날짜가 실제로 실렸는지
+      - type: remote_url
+        url: https://daegu-agent-crew.github.io/ai-agent-news/archive-data.json
+        min_bytes: 100000
+        must_contain: '"date": "2026-12-27"'
+      # 저녁 브리핑 원문이 GitHub에 실제로 전달됐는지
+      - type: remote_url
+        url: https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/main/context/briefings/2026-12-27.md
+        min_bytes: 1000
+        must_contain: "AI 뉴스 데일리 브리핑 — 2026-12-27"
+
+extensions:
+  # 아직 v1에 구현되지 않은 플러그인 — receipt에 SKIPPED로 기록되고 판정에는 영향 없다.
+  rubric_score:
+    enabled: true
+    params:
+      track: B

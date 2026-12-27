@@ -1,7 +1,20 @@
-# 미래예측 캐릭터 시트 생성 프롬프트 v4
+# 미래예측 캐릭터 시트 생성 프롬프트 v5
 
 적용: 매일 미래편 신규 캐릭터 시트. 뉴스편 틈새 탐사대에는 적용하지 않는다.
 목표: 장식용 마스코트 소개장이 아니라, 다음 이미지 생성에 실제 참조할 수 있는 **연기 가능한 캐릭터 모델 시트**.
+
+## v5 — 누적 품질 루프 연결 (2026-12-28)
+사용자 지시("매일 신규 캐릭터 개발 ... 계속 퀄리티가 좋아질수있도록")로 매일 시트를 채점·누적해 다음 날 생성에 되먹이는 루프를 연결했다. 채점표·파일 형식·규칙은 `context/forecasts/character-quality/RUBRIC.md`와 `README.md`에 있다. 아래 v4 원칙과 생성 템플릿 본문은 그대로 쓰고, 루프 슬롯 세 개만 채운다.
+- 생성 전 `context/forecasts/character-quality/next-prompt-context.md`를 읽는다(전날 `record`가 자동 갱신, 없거나 낡았으면 `python3 scripts/character_quality_log.py render-context`).
+- 템플릿 슬롯: `{{BEST_SHOT_PATTERNS}}` = 명예의 전당 상위 3장의 `지킬 패턴`, `{{AVOID_PATTERNS}}` = 안티패턴 원장 상위 5개의 `고칠 점`, `{{SINGLE_VARIABLE_EXPERIMENT}}` = 오늘의 단일 변수 실험 1개. 명예의 전당 시트는 참조 이미지가 아니라 패턴 설명이며, 실제 참조 입력은 그날 새 시트로 만든 그림책에서만 쓴다.
+- 한 번에 변수 1개만 바꾼다. 실험 결과는 `characters-YYYY-MM-DD.md`와 `record` JSON에 kept/dropped/inconclusive로 남긴다. kept 변수만 다음 날 프롬프트 기본값으로 승격하고 아래 버전 이력에 한 줄 추가한다. dropped는 되돌리고 inconclusive는 같은 변수만 한 번 더 확인한다.
+- 채점·기록은 비차단이다. QC_PASS·검수 목적 재생성·발행 보류를 하지 않고 생성→저장→전달을 그대로 진행한다.
+
+### 프롬프트 버전 이력
+| 버전 | 날짜 | 변경 | 근거 |
+|---|---|---|---|
+| v4 | 2026-12-01 | 분석 이름을 설계·프롬프트 문장으로 연결, 최근 5개 팀 비교·후보 3안 절차 | 이 문서의 v4 보완 섹션 |
+| v5 | 2026-12-28 | 명예의 전당·안티패턴 상위 5·최근 7일 중복 회피·단일 변수 실험 슬롯 연결 | 사용자 지시 "매일 신규 캐릭터 개발 ... 계속 퀄리티가 좋아질수있도록" |
 
 ## v4 우선 원칙 — 매력과 연기, 장식보다 먼저
 - 매일 새로운 팀은 유지하되, 오늘의 기사 키워드를 귀·꼬리·재질로 모두 붙이지 않는다. 기억할 수 있는 캐릭터를 먼저 만들고 미래 상황 속에 넣는다.
@@ -65,6 +78,7 @@ Relationship dynamic and lovable contradiction: {{RELATIONSHIP_AND_CONTRADICTION
 Everyday behavior that makes each character appealing outside this news topic: {{EVERYDAY_APPEAL}}.
 Concrete design decisions derived from general character-design principles (no franchise names): {{PRINCIPLE_TO_DESIGN}}.
 Distinctive differences from the last five published teams: {{NOVELTY_DECISIONS}}.
+Quality-loop carryover from context/forecasts/character-quality/next-prompt-context.md: keep these hall-of-fame patterns: {{BEST_SHOT_PATTERNS}}. Avoid these repeated defects: {{AVOID_PATTERNS}}. Today's single-variable experiment: {{SINGLE_VARIABLE_EXPERIMENT}}.
 These are fictional protagonists exploring possible futures, not mascots of real companies.
 
 CAST — use these exact designs consistently in every view
@@ -104,6 +118,7 @@ Return one final model sheet.
 
 ## 다음 단계 입력 계약
 - 시트 결과와 이 설정 문서가 다음 미래 그림책의 정체성 기준이다. 이미지 도구의 실제 참조 입력으로 시트를 전달한다.
+- 생성 후 시트를 직접 보고 `context/forecasts/character-quality/RUBRIC.md`로 하루 1건 채점해 `python3 scripts/character_quality_log.py record --input <JSON>`으로 남긴다. 이 기록이 다음 날 `next-prompt-context.md`의 재료가 된다(비차단, 재생성 없음).
 - 다음 장면 프롬프트에는 고정 특징/크기 비율과 장면별 접촉·반응을 함께 전달한다. 미래 기술 소품 때문에 몸까지 로봇으로 바꾸지 않는다.
 - 프롬프트 개선만으로 완벽한 일관성을 보장했다고 말하지 않는다.
 - 별도 육안/비전/OCR 품질 검수 및 검수 재생성은 추가하지 않는다. 시트를 다음 생성 입력으로 확인하는 행위와 품질 검수는 구분한다.

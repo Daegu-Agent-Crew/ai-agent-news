@@ -12,24 +12,37 @@
       · 안티패턴 원장 상위 5개의 '고칠 점'
       · 최근 7일 체형·모티프·팔레트 중복 회피 목록
       · 어제 실험 결과 + 오늘의 단일 변수 실험 후보
-  → 오늘 기획·최종 프롬프트에 반영하고 실험 1개를 characters-YYYY-MM-DD.md에 먼저 선언
-  → 시트 PNG 생성·저장
-  → PNG와 기획 문서를 직접 보고 6항목 100점 채점 (근거 필수)
-  → python3 scripts/character_quality_log.py record --input <JSON>
-      · scores.jsonl에 하루 1줄 누적
+  → [생성 에이전트] 오늘 기획·최종 프롬프트에 반영하고 실험 1개를 characters-YYYY-MM-DD.md에 먼저 선언
+  → [생성 에이전트] 시트 PNG·그림책 생성·저장 후 **시트 PNG 경로와 기획 문서 경로만 보고** (채점·record 실행 안 함)
+  → [독립 판정자 — 생성자와 다른 AI] PNG와 기획 문서를 직접 열고 6항목 100점 채점 (근거 필수)
+  → [독립 판정자] python3 scripts/character_quality_log.py record --input <JSON>
+      · scores.jsonl에 하루 1줄 누적 + 시트 PNG 원본 sha256 해시(sheet_sha256) 기록
       · 85점 이상이고 기존 상위 3보다 높을 때만 명예의 전당 교체
       · 반복 결함은 anti-patterns.jsonl에 1줄 누적
       · next-prompt-context.md·hall-of-fame.md 자동 재생성
   → 내일의 입력으로 반복
 ```
 
+## 채점 주체 분리 — 생성자와 독립 판정자
+
+7회 전략 회의 결론 "원본 근거 해시 + 독립 판정자 분리"에 따라, 시트를 만든 생성 에이전트와 채점자를 나눈다. 2026-12-28 레노버가 자기 시트를 91점으로 매겨 명예의 전당 2위에 오른 일이 있어(자기 가채점) 이 규칙을 추가했다.
+
+| 역할 | 하는 일 | 하지 않는 일 |
+|---|---|---|
+| 생성 에이전트(레노버) | `next-prompt-context.md` 반영 · 단일 변수 실험 선언 · 시트/그림책 생성·저장 · **시트 PNG 경로와 기획 문서 경로 보고** | 채점, 채점 JSON 작성, `record` 실행, character-quality 파일 수정 |
+| 독립 판정자(유자 또는 다른 AI) | PNG 원본과 기획 문서를 직접 열어 6항목 채점 · 항목별 근거 · `evaluator`에 자기 이름 · `record`/`validate` 실행 | 생성자가 매긴 점수를 그대로 옮겨 적기 |
+
+- `record`는 채점 기록에 시트 PNG 원본의 sha256 해시(`sheet_sha256`)를 붙이고, `validate`가 파일 해시와 대조한다. 근거가 어느 PNG 원본에 붙은 것인지 고정한다.
+- `evaluator`가 생성 에이전트(레노버)이면 `review_status`가 `needs_independent_review`여야 기록이 통과한다. 이런 자기 가채점 기록은 **명예의 전당 후보에서 제외**하고 `hall-of-fame.md`·`next-prompt-context.md`에 `(자기 가채점 · 독립 검증 대기)`로 표시하며, 따라할 패턴·평균·실험 후보 계산에 쓰지 않는다.
+- 독립 판정자가 같은 날짜를 PNG 재확인으로 다시 채점하면 `record --input`을 같은 날짜로 실행해 `needs_independent_review` 기록을 교체할 수 있다(교체는 자기 가채점 대기 기록에만 허용).
+
 ## 파일
 
 | 파일 | 역할 | 쓰는 주체 |
 |---|---|---|
 | `RUBRIC.md` | 100점 채점표·앵커·기록 규칙 | 사람(정적 문서) |
-| `scores.jsonl` | 하루 1줄 채점 원장(append-only) | `record` 스크립트 |
-| `anti-patterns.jsonl` | 반복 결함 원장(발생 1건당 1줄) | `record` 스크립트 |
+| `scores.jsonl` | 하루 1줄 채점 원장(append-only) | 독립 판정자의 `record` 스크립트 |
+| `anti-patterns.jsonl` | 반복 결함 원장(발생 1건당 1줄) | 독립 판정자의 `record` 스크립트 |
 | `hall-of-fame.json` | 명예의 전당 상태(85점 이상 상위 3) | `record`가 `scores.jsonl`에서 계산 |
 | `hall-of-fame.md` | 명예의 전당 읽기용(자동 생성) | `render-context` |
 | `next-prompt-context.md` | **다음 날 생성 전에 읽는 입력**(자동 생성) | `render-context` / `record` |
@@ -53,16 +66,22 @@
    - result: (생성 후 kept | dropped | inconclusive)
    ```
 
-### 2) 생성 후 — 보고, 채점하고 기록한다
+### 2) 생성 후 — 생성 에이전트는 경로만 보고한다
 
-시트 PNG와 기획 문서를 직접 확인한 뒤 임시 JSON(예: `$PREFIX/tmp/character-score-YYYY-MM-DD.json`)을 만들어 기록한다.
+생성 에이전트(레노버)는 시트 PNG(`assets/future-characters-YYYY-MM-DD.png`)와 그림책 생성·저장을 마친 뒤 **시트 PNG 경로와 기획 문서(`context/forecasts/characters-YYYY-MM-DD.md`) 경로만 보고**한다. 채점하지 않고 `character_quality_log.py record`를 실행하지 않는다. `context/forecasts/character-quality/` 파일도 수정·커밋하지 않는다.
+
+### 3) 독립 판정자 — 채점하고 기록한다
+
+생성자와 다른 독립 판정자(유자 또는 다른 AI)가 시트 PNG 원본과 기획 문서를 직접 열어 확인한 뒤 임시 JSON(예: `$PREFIX/tmp/character-score-YYYY-MM-DD.json`)을 만들어 기록한다.
 
 ```bash
 python3 scripts/character_quality_log.py record --input "$PREFIX/tmp/character-score-2026-12-28.json"
 python3 scripts/character_quality_log.py validate
 ```
 
-`record`는 검증에 실패하면 아무것도 쓰지 않는다. 성공하면 `scores.jsonl` 추가 → `anti-patterns.jsonl` 추가 → 명예의 전당 재계산 → `hall-of-fame.md`·`next-prompt-context.md` 재생성까지 한 번에 한다. 같은 날짜는 다시 추가할 수 없다(원장은 날짜 오름차순 append-only).
+`record`는 검증에 실패하면 아무것도 쓰지 않는다. 성공하면 `scores.jsonl` 추가 → `anti-patterns.jsonl` 추가 → 명예의 전당 재계산 → `hall-of-fame.md`·`next-prompt-context.md` 재생성까지 한 번에 한다. 같은 날짜는 다시 추가할 수 없다(원장은 날짜 오름차순 append-only). 단, `needs_independent_review`(자기 가채점) 기록은 독립 판정자가 다시 채점해 같은 날짜로 교체할 수 있다.
+
+기록 후 `character-quality/` 갱신 파일은 독립 판정자(또는 유자) 쪽 커밋에 포함한다. 생성 에이전트의 발행 커밋에는 섞지 않는다.
 
 ## 채점 JSON 형식
 
@@ -108,10 +127,14 @@ python3 scripts/character_quality_log.py validate
       "fix": "라벨을 표준어 목록에서만 고른다"
     }
   ],
-  "evaluator": "레노버 (생성 에이전트)",
+  "evaluator": "유자 (독립 판정자)",
   "notes": "선택 기록"
 }
 ```
+
+- `evaluator`에는 시트를 만들지 않은 독립 판정자 이름을 적는다. 생성 에이전트(레노버) 이름을 적으면 `review_status`가 `needs_independent_review`여야 하며, 그런 기록은 명예의 전당에서 빠진다.
+- `review_status`는 선택 항목이다. 독립 판정 기록은 `independent_verified`(생략해도 독립 판정자 `evaluator`면 이 값으로 기록), 자기 가채점만 `needs_independent_review`.
+- `sheet_sha256`은 입력에 없어도 `record`가 시트 PNG 파일에서 직접 계산해 기록한다. 입력에 적었다면 실제 파일 해시와 같아야 한다.
 
 - `body_plans`·`motifs`·`palette`는 짧은 영문 snake_case id로 적는다. 같은 개념은 반드시 같은 id를 쓴다(예: 종이는 `paper`).
 - `total`은 여섯 점수의 합과 같아야 한다.
@@ -122,6 +145,7 @@ python3 scripts/character_quality_log.py validate
 ## 명예의 전당 규칙
 
 - 100점 중 **85점 이상**만 후보. **상위 3장**만 유지.
+- 후보는 독립 판정 기록만이다. 자기 가채점(`review_status: needs_independent_review`)은 점수가 높아도 명예의 전당에서 제외한다.
 - 새 기록이 85점 이상이고 (자리가 남았거나) 현재 최저점보다 **높을 때만** 교체한다. 동점이면 새 기록으로 바꾸지 않는다. 교체 시 최저점(동점이면 오래된 날짜)이 빠진다.
 - 명예의 전당 시트는 다음 날 **참조 이미지로 첨부하는 것이 아니라** `keep` 패턴 문장으로 참고한다. 참조 이미지는 그날 새 시트로 만든 그림책에서만 쓴다.
 - 기준선(2026-12-28): 2026-12-19~12-27 최근 시트 8장(12-25 미발행)을 유자 보조가 직접 열어 본 채점 결과로 채웠다. 출발점이며 인기·품질 보증이 아니다.
@@ -147,12 +171,13 @@ python3 scripts/character_quality_log.py validate
 2026-11-16 사용자 지시("그림책의 별도 육안·비전·OCR 품질 검수와 QC_PASS 판정, 검수 목적 재생성을 생략")는 유지한다. 이 루프는 생성·저장·전달이 끝난 시트에 대해 **하루 1회 비차단 기록**만 남긴다.
 
 - 점수가 낮거나 결함이 보여도 **재생성하지 않는다. 발행을 보류하지 않는다. QC_PASS 문구를 쓰지 않는다.**
-- 별도 비전 모델·OCR 스크립트를 새로 돌리지 않는다. 생성한 에이전트가 이미 만들어진 시트 PNG를 직접 열어 본 결과를 한 번 적는다.
-- 품질 기록은 그날 시트·그림책과 같은 커밋에 포함한다.
+- 별도 비전 모델·OCR 스크립트를 새로 돌리지 않는다. 생성자와 다른 독립 판정자(유자 또는 다른 AI)가 이미 만들어진 시트 PNG를 직접 열어 본 결과를 한 번 적는다.
+- 품질 기록은 독립 판정자가 `record`로 남긴 뒤 별도 커밋으로 포함한다(생성 에이전트의 발행 커밋에는 섞지 않는다).
 
 ## 기준선 진단 요약 (2026-12-28 · 12-19~12-27 8장)
 
 - 평균 **84.8점** (88·91·84·76·81·82·86·90). 85점 이상 4장 중 명예의 전당은 12-20(91)·12-27(90)·12-19(88).
+- 2026-12-28 91점 기록(딸깍·비늘잠)은 생성 에이전트 레노버의 **자기 가채점**으로 `review_status: needs_independent_review`가 붙어 있다. 독립 판정자가 PNG 원본을 다시 열어 채점할 때까지 명예의 전당·평균·따라할 패턴에서 제외한다.
 - 강점: 실루엣 대비와 하단 협력 장면은 대체로 좋다(12-19·12-20·12-27).
 - 약점 1 — `defects`: 최근 7일 평균 11.2/15로 가장 낮다. 12-22 라벨 `세모슴(표정)`, 12-24 팔레트 라벨 `시트룸빛(뿔)` 같은 비단어가 실제로 나왔다.
 - 약점 2 — `color` 계열 반복: 12-19·12-21·12-23·12-24·12-26 다섯 장의 주인공 주색이 보라·자주·오디 계열이었다(`purple_palette_repeat`).

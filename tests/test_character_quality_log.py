@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -325,6 +326,126 @@ class AntiPatternAndContextTests(unittest.TestCase):
         code, out, err = run_cli('render-context', '--root', str(self.root))
         self.assertEqual(code, 1)
         self.assertIn('기록이 없어', err)
+
+
+class IndependentReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = make_root(self.tmp.name)
+        add_artifacts(self.root, '2026-12-27')
+        add_artifacts(self.root, '2026-12-28')
+
+    def record_cli(self, rec):
+        return run_cli('record', '--root', str(self.root), '--input', str(write_input(self.tmp.name, rec)))
+
+    def self_scored(self, day='2026-12-28', scores=(19, 13, 18, 13, 14, 14)):
+        rec = record(day, list(scores),
+                     experiment={'id': f'exp-{day}', 'variable': '라벨 줄바꿈',
+                                 'hypothesis': 'defects 점수가 오른다', 'result': 'inconclusive'})
+        rec['evaluator'] = '레노버 (생성 에이전트)'
+        rec['review_status'] = 'needs_independent_review'
+        return rec
+
+    def test_generator_evaluator_rejected_unless_marked_pending(self):
+        rec = self.self_scored()
+        del rec['review_status']
+        errs = m.record_errors(rec, self.root)
+        self.assertTrue(any('독립 판정자' in e for e in errs))
+        rec['review_status'] = 'independent_verified'
+        self.assertTrue(any('독립 판정자' in e for e in m.record_errors(rec, self.root)))
+        rec['review_status'] = 'needs_independent_review'
+        self.assertEqual(m.record_errors(rec, self.root), [])
+        bad = self.self_scored()
+        bad['review_status'] = 'maybe'
+        self.assertTrue(any('review_status' in e for e in m.record_errors(bad, self.root)))
+
+    def test_pending_self_score_stays_out_of_hall_of_fame_and_is_marked(self):
+        code, out, err = self.record_cli(record('2026-12-27', [18, 12, 18, 14, 14, 14]))  # 90, 독립
+        self.assertEqual(code, 0, out + err)
+        code, out, err = self.record_cli(self.self_scored())  # 91, 자기 가채점
+        self.assertEqual(code, 0, out + err)
+        self.assertIn('자기 가채점', out)
+        p = m.paths(self.root)
+        hof = json.loads(p['hof_json'].read_text(encoding='utf-8'))['entries']
+        self.assertEqual([e['date'] for e in hof], ['2026-12-27'])
+        hof_md = p['hof_md'].read_text(encoding='utf-8')
+        self.assertIn('## 1. 2026-12-27', hof_md)
+        self.assertNotIn('2026-12-28 — 가온 · 나래 · 91점', hof_md.split('## 독립 검증 대기')[0])
+        self.assertIn('2026-12-28 — 가온 · 나래 · 91점 (자기 가채점 · 독립 검증 대기)', hof_md)
+        ctx = p['context'].read_text(encoding='utf-8')
+        self.assertIn('독립 검증 대기 — 자기 가채점', ctx)
+        self.assertIn('(자기 가채점 · 독립 검증 대기)', ctx)
+        self.assertIn('자기 가채점 · 독립 검증 대기 기록 1건은 평균과 실험 후보 계산에서 제외', ctx)
+        code, out, err = run_cli('validate', '--root', str(self.root))
+        self.assertEqual(code, 0, out + err)
+        self.assertIn('독립 검증 대기', out)
+
+    def test_pending_record_replaced_only_by_independent_rescore(self):
+        code, out, err = self.record_cli(record('2026-12-27', [18, 12, 18, 14, 14, 14]))
+        self.assertEqual(code, 0, out + err)
+        code, out, err = self.record_cli(self.self_scored())
+        self.assertEqual(code, 0, out + err)
+        # 자기 가채점을 자기 가채점으로 다시 바꿀 수 없다
+        code, out, err = self.record_cli(self.self_scored(scores=(18, 13, 17, 13, 13, 13)))
+        self.assertEqual(code, 1)
+        self.assertIn('자기 가채점 기록이 있습니다', err)
+        # 독립 판정자의 재채점으로 교체
+        rescored = record('2026-12-28', [18, 13, 18, 14, 14, 14],
+                          experiment={'id': 'exp-2026-12-28', 'variable': '라벨 줄바꿈',
+                                      'hypothesis': 'defects 점수가 오른다', 'result': 'inconclusive'},
+                          notes='독립 판정자가 PNG 원본을 다시 열어 재채점')
+        rescored['evaluator'] = '유자 (독립 판정자)'
+        code, out, err = self.record_cli(rescored)
+        self.assertEqual(code, 0, out + err)
+        self.assertIn('교체', out)
+        p = m.paths(self.root)
+        lines = p['scores'].read_text(encoding='utf-8').splitlines()
+        self.assertEqual(len(lines), 2)
+        stored = json.loads(lines[1])
+        self.assertEqual(stored['date'], '2026-12-28')
+        self.assertEqual(stored['total'], 91)
+        self.assertEqual(stored['evaluator'], '유자 (독립 판정자)')
+        self.assertEqual(stored['review_status'], 'independent_verified')
+        hof = json.loads(p['hof_json'].read_text(encoding='utf-8'))['entries']
+        self.assertEqual([e['date'] for e in hof], ['2026-12-28', '2026-12-27'])
+        self.assertNotIn('독립 검증 대기 — 자기 가채점', p['context'].read_text(encoding='utf-8'))
+        self.assertNotIn('## 독립 검증 대기', p['hof_md'].read_text(encoding='utf-8'))
+        code, out, err = run_cli('validate', '--root', str(self.root))
+        self.assertEqual(code, 0, out + err)
+
+    def test_record_stores_src_hash_and_validate_detects_tampered_png(self):
+        rec = record('2026-12-27', [18, 12, 18, 14, 14, 14])
+        rec['sheet_sha256'] = '0' * 64
+        self.assertTrue(any('sheet_sha256' in e for e in m.record_errors(rec, self.root)))
+        del rec['sheet_sha256']
+        code, out, err = self.record_cli(rec)
+        self.assertEqual(code, 0, out + err)
+        p = m.paths(self.root)
+        stored = json.loads(p['scores'].read_text(encoding='utf-8').splitlines()[0])
+        png = self.root / 'assets/future-characters-2026-12-27.png'
+        actual = hashlib.sha256(png.read_bytes()).hexdigest()
+        self.assertEqual(stored['sheet_sha256'], actual)
+        self.assertEqual(stored['review_status'], 'independent_verified')
+        code, out, err = run_cli('validate', '--root', str(self.root))
+        self.assertEqual(code, 0, out + err)
+        data = bytearray(png.read_bytes())
+        data[-1] ^= 0xFF
+        png.write_bytes(bytes(data))
+        code, out, err = run_cli('validate', '--root', str(self.root))
+        self.assertEqual(code, 1)
+        self.assertIn('sheet_sha256', out)
+
+    def test_context_contract_assigns_scoring_to_independent_evaluator(self):
+        code, out, err = self.record_cli(record('2026-12-27', [18, 12, 18, 14, 14, 14]))
+        self.assertEqual(code, 0, out + err)
+        text = m.paths(self.root)['context'].read_text(encoding='utf-8')
+        self.assertIn('생성 에이전트는 채점·기록을 하지 않는다', text)
+        self.assertIn('생성자와 다른 독립 판정자', text)
+        self.assertIn('시트 PNG 경로와 기획 문서', text)
+        self.assertIn('record`를 실행하지 않는다', text)
+        self.assertIn('sheet_sha256', text)
+        self.assertNotIn('생성 에이전트)', text.split('## 5.')[0])  # 옛 자기 채점 계약 제거
 
 
 if __name__ == '__main__':

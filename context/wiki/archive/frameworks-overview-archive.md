@@ -795,3 +795,20 @@ Pizza Bot은 백그라운드 에이전트의 통제 UI(수신함+승인 큐) 표
 
 > 💡 **교차 참조**: [산업 42차](../industry-trends.md) Apple Full Disk Access 통제와 '데스크톱 에이전트 대중화 vs OS 권한 관문' 대칭 관전(95·107). [모델 36차](../models-overview.md) 판단 계층 교체품 구도의 하네스 확장. [도구 동향](../tools-overview.md) 51 AGENTS.md·플러그인 생태 논의와 '규약·확장 표준화' 축. 25차 agent-wow code-as-action의 제도화 편(Creator 모드) — 같은 설계 스펙트럼의 양끝이 이제 한 생태계 안에 공존.
 
+## 2026년 10월 27차 갱신: 에이전트의 패키지화 — 선언형 정의와 OCI 배포
+
+26차가 하네스 안의 교체 단위(전층 플러그인)를 일반화했다면, 27차는 하네스 바깥의 단위 — 에이전트의 정의·배포 — 가 컨테이너 인프라의 관습을 이식받은 갱신이다(이월 처리). Docker Agent는 에이전트를 YAML로 선언해 정의하고 OCI 레지스트리에 push·pull하는 구조로, '에이전트 = 배포 가능한 패키지'라는 관점을 Docker Desktop 기본 탑재라는 도달률과 함께 싣는다.
+
+### Docker Agent — YAML 선언형 멀티에이전트, OCI 레지스트리로 push·pull ⭐⭐⭐⭐ (이월 처리)
+
+**출처**: [Docker 공식 GitHub 저장소](../../records/2026-10-08-docker-agent-yaml-multi-agent-cli.md) (10/7 발표·10/8 수집, official, 교차 확인 1 — HN 151pt)
+
+- **내용**: `docker` CLI 플러그인(`docker agent`) — 코드 없이 YAML로 에이전트를 정의하고, 전문화된 에이전트들이 작업을 자동 위임하는 멀티에이전트 오케스트레이션, 내장 도구+로컬·원격·Docker 기반 MCP 서버 연결 제공. think·todo·memory 추론 보조 도구와 BM25·임베딩·하이브리드 검색·리랭킹의 RAG 내장. OpenAI·Anthropic·Gemini·Bedrock·Mistral·xAI 등 공급자 무관, 로컬 모델은 Docker Model Runner로 API 키 없이 구동. 에이전트를 OCI 레지스트리에 push해 어디서든 pull·실행. Docker Desktop 4.63+ 기본 설치, Homebrew·GitHub Releases 배포
+- **축 배치**: ① YAML 선언형 정의+OCI 아티팩트 배포는 '에이전트=배포 가능한 패키지' — 이미지가 그랬던 것처럼 에이전트의 조립·유통 단위를 기존 컨테이너 인프라 위에 올리는 이식. 8/10 [Docker Sandboxes](frameworks-overview-archive.md#2026년-8월-13차-업데이트-claude-code-auto-mode-기본값-전환--승인-피로-해결과-에이전트-자율성-가속)(격리)와 결합하면 작성→격리→배포의 Docker 일원화 전략이 완성된다. ② 기본 탑재는 [26차](#2026년-10월-26차-갱신-하네스의-전층-교체와-데스크톱-도달--deepseek-harness-v02) 데스크톱 도달 경쟁의 유통 편 — 설치 마찰 없이 수백만 개발자 환경에 에이전트 런타임이 깔리는 효과. LangGraph·CrewAI 같은 코드 중심 프레임워크 대비 설정 중심 접근이라 운영·DevOps 팀의 관리 대상이 된다는 차별화. ③ MCP 채택으로 기존 200+ MCP 서버 생태를 그대로 소비 — 별도 SDK 생태를 새로 만들지 않는 선택은 [22차 Flet MCP 서버](#2026년-9월-22차-갱신-하네스의-성숙--자기-수리와-ai-친화-신뢰성의-두-방향)와 같은 '지식 공급 표준화' 흐름의 소비 편
+- **관전**: OCI 공유의 실무 관행(사설 레지스트리·서명·취약점 스캔 — 에이전트 패키지의 공급망 보안), Desktop 기본 탑재의 실제 도달률·사용 전환율, Sandboxes와의 일원화 완성 속도, YAML 선언형 진영과 코드 중심(LangGraph·CrewAI)·전층 플러그인(dsh) 진영의 3구도 (신설 119)
+
+### 27차 갱신 요약
+하네스 경쟁이 조립(25차)·교체(26차)에 이어 **배포 단위**로 확장됐다 — 에이전트를 만드는 단위(YAML)와 유통하는 단위(OCI)가 모두 컨테이너 관습을 따른다. 관전점: ① 에이전트 레지스트리 공유의 보안 관행 형성 ② Desktop 기본 탑재가 데스크톱 에이전트 도달률 경쟁(26차 dsh 앱·[산업 42차](../industry-trends.md) Apple FDA 관문)을 어떻게 바꾸는가 ③ 격리(Sandboxes)와 배포(Agent)의 결합이 '작성→배포 일원화'의 사실상 표준이 되는지
+
+> 💡 **교차 참조**: [산업 42차](../industry-trends.md) Apple FDA 통제·[도구 31차](../tools-overview.md) DGX Spark와 '로컬/데스크톱 에이전트' 축의 배포 편. OCI 배포는 [24차](#2026년-9월-24차-갱신-상시-에이전트의-제품화--지속성의-하드웨어화와-거래의-프로토콜화) OpenAI Dots의 '전용 클라우드 컴퓨터'와 대칭 — Dots가 상시 가동을 클라우드에 두었다면 Docker Agent는 실행 환경을 개발자 손안에 둔다. MCP 소비 구조는 [도구 동향](../tools-overview.md) 51 AGENTS.md·플러그인 생태 논의와 '규약·확장 표준화' 축.
+

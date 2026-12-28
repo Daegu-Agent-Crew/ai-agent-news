@@ -1,9 +1,9 @@
 # 다음 캐릭터 시트 프롬프트 컨텍스트 (자동 생성)
 
-기준일: 2026-12-28 (마지막 채점) · 다음 생성일: 2026-12-29
-이 파일은 `python3 scripts/character_quality_log.py`가 `scores.jsonl`·`anti-patterns.jsonl`·`hall-of-fame.json`에서 만든다. 직접 편집하지 않는다. 매일 미래예측 캐릭터 시트 생성 전에 읽고 `context/forecasts/CHARACTER_SHEET_PROMPT.md` v5의 `{BEST_SHOT_PATTERNS}`·`{AVOID_PATTERNS}`·`{SINGLE_VARIABLE_EXPERIMENT}`를 이 내용으로 채운다. 참조 이미지를 첨부하지 않는 텍스트 대체가 아니다.
+기준일: 2026-12-28 (마지막 기록 · 자기 가채점(독립 검증 대기)) · 다음 생성일: 2026-12-29
+이 파일은 `python3 scripts/character_quality_log.py`가 `scores.jsonl`·`anti-patterns.jsonl`·`hall-of-fame.json`에서 만든다. 직접 편집하지 않는다. 매일 미래예측 캐릭터 시트 생성 전에 생성 에이전트가 읽고 `context/forecasts/CHARACTER_SHEET_PROMPT.md` v5의 `{BEST_SHOT_PATTERNS}`·`{AVOID_PATTERNS}`·`{SINGLE_VARIABLE_EXPERIMENT}`를 이 내용으로 채운다. 참조 이미지를 첨부하지 않는 텍스트 대체가 아니다. 생성 에이전트는 채점·기록을 하지 않는다 — 채점은 생성자와 다른 독립 판정자(유자 또는 다른 AI)가 PNG 원본을 직접 열어 한다.
 
-## 1. 명예의 전당 — 따라할 기준점 (100점 중 85점 이상, 상위 3)
+## 1. 명예의 전당 — 따라할 기준점 (100점 중 85점 이상, 상위 3, 독립 판정 기록만)
 
 ### 1. 2026-12-20 — 밤토리 · 소곤날 · 91점
 - 시트: [assets/future-characters-2026-12-20.png](../../../assets/future-characters-2026-12-20.png) · 설계: [characters-2026-12-20.md](../characters-2026-12-20.md)
@@ -12,19 +12,26 @@
 - 지킬 패턴: 지도·도서골목/읽기모임 표지판이 하단 사건을 이끄는 구성
 - 지킬 패턴: 밤색·크림과 슬레이트블루·연보라의 따뜻/차가운 대비
 
-### 2. 2026-12-28 — 딸깍 · 비늘잠 · 91점
-- 시트: [assets/future-characters-2026-12-28.png](../../../assets/future-characters-2026-12-28.png) · 설계: [characters-2026-12-28.md](../characters-2026-12-28.md)
-- 지킬 패턴: 표정 확대 바로 위에 같은 감정 이름과 전신 행동을 배치
-- 지킬 패턴: 한 뚜껑에 서로 다른 신체 부위가 닿고 다른 그릇을 기울여 다음 행동을 보여 주기
-
-### 3. 2026-12-27 — 오목비 · 두레새 · 90점
+### 2. 2026-12-27 — 오목비 · 두레새 · 90점
 - 시트: [assets/future-characters-2026-12-27.png](../../../assets/future-characters-2026-12-27.png) · 설계: [characters-2026-12-27.md](../characters-2026-12-27.md)
 - 지킬 패턴: 버섯 갓·숟가락 부리처럼 소품 없이 남는 두 윤곽
 - 지킬 패턴: 인물별 큰 얼굴 확대 + 감정 캡션이 붙은 전신 연기 3종
 - 지킬 패턴: 우산 반환소·청구 카드·벤치·우산꽂이가 한 사건으로 이어짐
 - 지킬 패턴: 장밋빛·물총새빛·옥수수빛 팔레트와 색 역할표
 
+### 3. 2026-12-19 — 자두숨 · 여울콩 · 88점
+- 시트: [assets/future-characters-2026-12-19.png](../../../assets/future-characters-2026-12-19.png) · 설계: [characters-2026-12-19.md](../characters-2026-12-19.md)
+- 지킬 패턴: 인물마다 얼굴 확대 6종에 감정 차이를 넣어 표정 폭을 넓힘
+- 지킬 패턴: 의자·장부·쪽지·행주가 '마감 시간' 사건과 직접 연결됨
+- 지킬 패턴: 자두빛 털과 연둣빛 피부의 역할 구분과 차분한 배경
+- 지킬 패턴: 손·몸이 소품에 닿는 구체적 포즈 캡션
+
 읽기용 문서: [hall-of-fame.md](hall-of-fame.md)
+
+### 독립 검증 대기 — 자기 가채점 (명예의 전당 제외 · 따라할 패턴으로 쓰지 않음)
+
+- 2026-12-28 — 딸깍 · 비늘잠 · 91점 (자기 가채점 · 독립 검증 대기) · 시트: [assets/future-characters-2026-12-28.png](../../../assets/future-characters-2026-12-28.png) · 설계: [characters-2026-12-28.md](../characters-2026-12-28.md)
+독립 판정자가 PNG 원본을 직접 열어 다시 채점하기 전까지 이 기록의 점수·지킬 패턴을 다음 프롬프트의 근거로 쓰지 않는다.
 
 ## 2. 피할 패턴 — 최근 상위 5 (안티패턴 원장)
 
@@ -83,8 +90,9 @@
 | 2026-12-24 | 가늠 · 나루비 | snail, llama | paper, fan_shell, tide_mark | plum_purple, apricot, citron, leaf_green | 82 |
 | 2026-12-26 | 여미 · 코르 | squid, otter | paper, print_roller, flour | mulberry_purple, cinnamon, cream | 86 |
 | 2026-12-27 | 오목비 · 두레새 | mushroom_creature, bird | umbrella, rain, bench, claim_card | rose, kingfisher_blue, maize, grape | 90 |
-| 2026-12-28 | 딸깍 · 비늘잠 | flatworm, pangolin | stoneware, pot_lid | vermilion, olive, charcoal | 91 |
+| 2026-12-28 | 딸깍 · 비늘잠 | flatworm, pangolin | stoneware, pot_lid | vermilion, olive, charcoal | 91 (자기 가채점 · 독립 검증 대기) |
 
+- 점수 열에 '자기 가채점 · 독립 검증 대기'로 표시된 행의 점수는 참고하지 않는다. 체형·모티프·팔레트는 실제 시트의 사실이므로 중복 회피에 그대로 쓴다.
 - 2회 이상 사용(이번 주 금지): 모티프 `paper` ×2 (2026-12-24, 2026-12-26); 팔레트 `plum_purple` ×2 (2026-12-23, 2026-12-24)
 - 1회 사용(가급적 다른 계열): 체형 `bat` (2026-12-23); 체형 `bird` (2026-12-27); 체형 `blob` (2026-12-23); 체형 `flatworm` (2026-12-28); 체형 `llama` (2026-12-24); 체형 `mushroom_creature` (2026-12-27); 체형 `otter` (2026-12-26); 체형 `pangolin` (2026-12-28); 체형 `seahorse` (2026-12-22); 체형 `seal` (2026-12-22); 체형 `snail` (2026-12-24); 체형 `squid` (2026-12-26); 모티프 `bench` (2026-12-27); 모티프 `claim_card` (2026-12-27); 모티프 `cloth` (2026-12-23); 모티프 `fan_shell` (2026-12-24); 모티프 `flour` (2026-12-26); 모티프 `fruit_plate` (2026-12-22); 모티프 `laundry_line` (2026-12-23); 모티프 `nut_bowl` (2026-12-22); 모티프 `picnic` (2026-12-22); 모티프 `pot_lid` (2026-12-28); 모티프 `print_roller` (2026-12-26); 모티프 `rain` (2026-12-27); 모티프 `star_curtain` (2026-12-23); 모티프 `stoneware` (2026-12-28); 모티프 `tide_mark` (2026-12-24); 모티프 `umbrella` (2026-12-27); 팔레트 `apricot` (2026-12-24); 팔레트 `charcoal` (2026-12-28); 팔레트 `cinnamon` (2026-12-26); 팔레트 `citron` (2026-12-24); 팔레트 `cream` (2026-12-26); 팔레트 `gold` (2026-12-23); 팔레트 `grape` (2026-12-27); 팔레트 `kingfisher_blue` (2026-12-27); 팔레트 `lavender` (2026-12-22); 팔레트 `leaf_green` (2026-12-24); 팔레트 `lemon` (2026-12-22); 팔레트 `maize` (2026-12-27); 팔레트 `mulberry_purple` (2026-12-26); 팔레트 `olive` (2026-12-28); 팔레트 `periwinkle_blue` (2026-12-23); 팔레트 `rose` (2026-12-27); 팔레트 `sage` (2026-12-22); 팔레트 `tan` (2026-12-22); 팔레트 `vermilion` (2026-12-28)
 - 7일 내 한 번 쓴 id는 다른 계열로 바꾸고, 두 번 이상 쓴 id는 이번 주 금지한다.
@@ -98,12 +106,14 @@
 | 2026-12-24 | 가늠 · 나루비 | 82 | 보통 | 17 | 13 | 17 | 14 | 12 | 9 |
 | 2026-12-26 | 여미 · 코르 | 86 | 좋음 | 18 | 13 | 17 | 14 | 12 | 12 |
 | 2026-12-27 | 오목비 · 두레새 | 90 | 기준점 | 18 | 12 | 18 | 14 | 14 | 14 |
-| 2026-12-28 | 딸깍 · 비늘잠 | 91 | 기준점 | 19 | 13 | 18 | 13 | 14 | 14 |
+| 2026-12-28 | 딸깍 · 비늘잠 | 91 (자기 가채점) | 독립 검증 대기 | 19 | 13 | 18 | 13 | 14 | 14 |
 
-- 최근 7일 평균: silhouette 17.2/20 · novelty 13.2/15 · expression 16.5/20 · storytelling 13.3/15 · color 12.8/15 · defects 11.3/15
-- 가장 여유가 큰 항목(오늘 실험 후보): **defects — 글자·손·기형 결함 없음** (평균 11.3/15, 여유 3.7점)
+- 최근 7일 평균(독립 판정 기록 기준): silhouette 16.8/20 · novelty 13.2/15 · expression 16.2/20 · storytelling 13.4/15 · color 12.6/15 · defects 10.8/15
+- 자기 가채점 · 독립 검증 대기 기록 1건은 평균과 실험 후보 계산에서 제외했다.
+- 가장 여유가 큰 항목(오늘 실험 후보): **defects — 글자·손·기형 결함 없음** (평균 10.8/15, 여유 4.2점)
 - 실험 후보 한 줄: 시트에 넣을 한글 라벨을 짧은 표준어 목록으로 프롬프트에 고정하고 비단어·오철자를 금지한다.
-- 최근 실험(2026-12-28): `exp-2026-12-28` 라벨의 줄바꿈 → **inconclusive** — 양쪽 인물의 보기·감정·색 이름이 모두 한 줄에 놓였다. 결함 항목은 14점으로 전날과 같고 전날에도 라벨 쪼개짐이 기록되지 않아, 한 줄 지시의 추가 효과는 구분하기 어렵다. 다음 시트에서 같은 변수만 한 번 더 관찰한다.
+- 최근 실험(2026-12-28 · 자기 가채점 · 독립 검증 대기): `exp-2026-12-28` 라벨의 줄바꿈 → **inconclusive** — 양쪽 인물의 보기·감정·색 이름이 모두 한 줄에 놓였다. 결함 항목은 14점으로 전날과 같고 전날에도 라벨 쪼개짐이 기록되지 않아, 한 줄 지시의 추가 효과는 구분하기 어렵다. 다음 시트에서 같은 변수만 한 번 더 관찰한다.
+  → 자기 가채점 결과다. 독립 판정자가 다시 채점하기 전에는 이 결과를 근거로 프롬프트 기본값을 승격하지 않는다.
   → 판정 보류: 같은 변수만 한 번 더 확인한다.
 - 실험 선언(생성 전 `characters-2026-12-29.md`에 적는다):
 ```text
@@ -113,8 +123,9 @@
 - result: (생성 후 kept | dropped | inconclusive)
 ```
 
-## 5. 오늘 생성 후 기록 계약
+## 5. 생성 후 계약 — 생성 에이전트와 독립 판정자 분리
 
-1. PNG(`assets/future-characters-2026-12-29.png`)와 기획 문서를 직접 보고 [RUBRIC.md](RUBRIC.md)의 6항목을 정수로 채점하고 항목별 근거를 적는다.
-2. 채점 JSON을 만들어 `python3 scripts/character_quality_log.py record --input <JSON>` 실행. 85점 이상이고 기존 상위 3보다 높을 때만 명예의 전당이 바뀐다.
-3. 생성·저장·전달은 점수와 무관하게 그대로 진행한다(비차단 기록 · QC_PASS 없음 · 검수 목적 재생성 없음).
+1. **생성 에이전트(레노버)**는 시트를 `assets/future-characters-2026-12-29.png`에 저장하고 그림책까지 마친 뒤 **시트 PNG 경로와 기획 문서(`context/forecasts/characters-2026-12-29.md`) 경로만 보고**한다. 스스로 채점하지 않고 `python3 scripts/character_quality_log.py record`를 실행하지 않는다.
+2. **생성자와 다른 독립 판정자**(유자 또는 다른 AI)가 PNG 원본과 기획 문서를 직접 열어 [RUBRIC.md](RUBRIC.md)의 6항목을 정수로 채점하고 항목별 근거를 적는다. `evaluator`에는 독립 판정자 이름을 적는다.
+3. 독립 판정자가 채점 JSON을 만들어 `python3 scripts/character_quality_log.py record --input <JSON>`을 실행한다. 스크립트는 시트 PNG 원본의 sha256 해시(`sheet_sha256`)를 기록에 붙이고 `validate`가 해시를 대조한다. 85점 이상이고 기존 상위 3보다 높을 때만 명예의 전당이 바뀐다.
+4. 생성·저장·전달은 점수와 무관하게 그대로 진행한다(비차단 기록 · QC_PASS 없음 · 검수 목적 재생성 없음).

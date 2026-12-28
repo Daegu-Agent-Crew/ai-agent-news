@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, timedelta
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -42,6 +43,10 @@ WINDOW_DAYS = 7
 ANTI_TOP_N = 5
 LOOP_START = date(2026, 12, 28)
 EXPERIMENT_RESULTS = ("kept", "dropped", "inconclusive")
+REVIEW_INDEPENDENT = "independent_verified"
+REVIEW_PENDING = "needs_independent_review"
+REVIEW_STATUSES = (REVIEW_INDEPENDENT, REVIEW_PENDING)
+GENERATOR_MARKERS = ("레노버", "lenovo", "생성 에이전트", "생성에이전트", "generator")
 TIERS = ((90, "기준점"), (85, "좋음"), (75, "보통"), (60, "개선 필요"), (0, "재설계"))
 
 FOCUS_HINT = {
@@ -55,11 +60,12 @@ FOCUS_HINT = {
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 RECORD_KEYS = ("date", "sheet", "design_doc", "names", "body_plans", "motifs",
                "palette", "scores", "total", "evidence", "experiment", "keep",
-               "baseline", "evaluator", "notes")
+               "baseline", "evaluator", "review_status", "sheet_sha256", "notes")
 INPUT_KEYS = RECORD_KEYS + ("new_anti_patterns",)
 ANTI_KEYS = ("date", "id", "title", "evidence", "fix")
 EXPERIMENT_KEYS = ("id", "variable", "hypothesis", "result", "note")
@@ -85,6 +91,31 @@ def tier(total: int) -> str:
         if total >= floor:
             return name
     return TIERS[-1][1]
+
+
+def is_generator_evaluator(evaluator) -> bool:
+    """평가자 이름이 시트를 만든 생성 에이전트를 가리키는지."""
+    if not isinstance(evaluator, str):
+        return False
+    low = evaluator.lower()
+    return any(marker in low for marker in GENERATOR_MARKERS)
+
+
+def pending_review(rec: dict) -> bool:
+    """생성 에이전트의 자기 가채점이라 독립 판정 대기 중인 기록."""
+    return rec.get("review_status") == REVIEW_PENDING
+
+
+def pending_review_records(records: list) -> list:
+    return [r for r in sorted(records, key=lambda r: r["date"]) if pending_review(r)]
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def store_dir(root: Path) -> Path:
@@ -291,6 +322,25 @@ def record_errors(rec, root: Path, allowed_keys=INPUT_KEYS) -> list:
     if "evaluator" in rec and (not isinstance(rec["evaluator"], str) or not rec["evaluator"].strip()):
         errs.append("evaluator: 비어 있지 않은 문자열")
 
+    review_status = rec.get("review_status")
+    if "review_status" in rec and review_status not in REVIEW_STATUSES:
+        errs.append(f"review_status: {'|'.join(REVIEW_STATUSES)} 중 하나여야 합니다 — {review_status!r}")
+    evaluator = rec.get("evaluator")
+    if isinstance(evaluator, str) and is_generator_evaluator(evaluator) and review_status != REVIEW_PENDING:
+        errs.append("evaluator: 생성 에이전트는 채점자가 아닙니다 — 생성자와 다른 독립 판정자(유자 또는 다른 AI)가 채점해야 하며, 자기 가채점을 남기려면 review_status를 needs_independent_review로 표시하세요")
+
+    if "sheet_sha256" in rec:
+        digest = rec.get("sheet_sha256")
+        if not isinstance(digest, str) or not SHA256_RE.match(digest):
+            errs.append("sheet_sha256: 소문자 16진수 64자여야 합니다")
+        else:
+            sheet_name = rec.get("sheet")
+            sheet_path = root / sheet_name if isinstance(sheet_name, str) else None
+            if sheet_path is not None and sheet_path.is_file():
+                actual = sha256_file(sheet_path)
+                if actual != digest:
+                    errs.append(f"sheet_sha256: 원본 시트 PNG 해시와 다릅니다 — 기록 {digest[:12]}… ≠ 실제 {actual[:12]}…")
+
     day = rec.get("date")
     try:
         day_date = parse_date(day) if isinstance(day, str) else None
@@ -385,7 +435,7 @@ def compute_hof(records: list) -> list:
     entries = []
     for rec in sorted(records, key=lambda r: r["date"]):
         total = rec["total"]
-        if total < HOF_MIN_SCORE:
+        if total < HOF_MIN_SCORE or pending_review(rec):
             continue
         if len(entries) < HOF_SIZE:
             entries.append(_hof_entry(rec))
@@ -434,17 +484,17 @@ def group_anti(anti: list) -> list:
     return out
 
 
-def render_hof_md(hof: list) -> str:
+def render_hof_md(hof: list, pending=()) -> str:
     lines = [
         "# 캐릭터 시트 명예의 전당 (자동 생성)",
         "",
-        f"`scores.jsonl`에서 100점 만점 중 **{HOF_MIN_SCORE}점 이상** 상위 {HOF_SIZE}장만 남긴다. 실제로 시트를 열어 본 기준점이며 인기·품질 보증이 아니다.",
+        f"`scores.jsonl`에서 100점 만점 중 **{HOF_MIN_SCORE}점 이상** 상위 {HOF_SIZE}장만 남긴다. 생성자와 다른 독립 판정자가 시트를 직접 열어 매긴 기록의 기준점이며 인기·품질 보증이 아니다.",
+        f"생성 에이전트의 자기 가채점(`review_status: {REVIEW_PENDING}`)은 명예의 전당에서 제외하고 아래 '독립 검증 대기'에 따로 표시한다.",
         "이 파일은 `python3 scripts/character_quality_log.py render-context`가 `hall-of-fame.json`에서 다시 만든다. 직접 편집하지 않는다. 채점표는 [RUBRIC.md](RUBRIC.md).",
         "",
     ]
     if not hof:
-        lines.append(f"아직 {HOF_MIN_SCORE}점 이상 기록이 없다.")
-        return "\n".join(lines) + "\n"
+        lines.append(f"아직 {HOF_MIN_SCORE}점 이상 독립 판정 기록이 없다.")
     for i, e in enumerate(hof, 1):
         lines.append(f"## {i}. {e['date']} — {' · '.join(e['names'])} · {e['total']}점")
         lines.append("")
@@ -453,6 +503,14 @@ def render_hof_md(hof: list) -> str:
         for k in e["keep"]:
             lines.append(f"  - {k}")
         lines.append("")
+    pending = sorted(pending, key=lambda r: r["date"])
+    if pending:
+        lines.append("## 독립 검증 대기 — 자기 가채점 (명예의 전당 제외)")
+        lines.append("")
+        lines.append("생성 에이전트가 스스로 매긴 점수다. 독립 판정자가 PNG 원본을 직접 열어 다시 채점하기 전까지 명예의 전당·따라할 패턴으로 쓰지 않는다.")
+        lines.append("")
+        for r in pending:
+            lines.append(f"- {r['date']} — {' · '.join(r['names'])} · {r['total']}점 (자기 가채점 · 독립 검증 대기) · 시트: [assets/future-characters-{r['date']}.png](../../../{r['sheet']}) · 설계: [characters-{r['date']}.md](../characters-{r['date']}.md)")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -465,22 +523,25 @@ def render_context_md(records: list, anti: list, as_of: str) -> str:
     win_start = (as_of_d - timedelta(days=WINDOW_DAYS - 1)).isoformat()
     window = [r for r in records if r["date"] >= win_start]
     hof = compute_hof(records)
+    pending = [r for r in records if pending_review(r)]
     grouped = group_anti(anti)
     top = grouped[:ANTI_TOP_N]
     rest = grouped[ANTI_TOP_N:]
+    last_tag = " · 자기 가채점(독립 검증 대기)" if pending_review(records[-1]) else ""
 
     lines = [
         "# 다음 캐릭터 시트 프롬프트 컨텍스트 (자동 생성)",
         "",
-        f"기준일: {as_of} (마지막 채점) · 다음 생성일: {next_d.isoformat()}",
+        f"기준일: {as_of} (마지막 기록{last_tag}) · 다음 생성일: {next_d.isoformat()}",
         "이 파일은 `python3 scripts/character_quality_log.py`가 `scores.jsonl`·`anti-patterns.jsonl`·`hall-of-fame.json`에서 만든다. 직접 편집하지 않는다. "
-        "매일 미래예측 캐릭터 시트 생성 전에 읽고 `context/forecasts/CHARACTER_SHEET_PROMPT.md` v5의 `{BEST_SHOT_PATTERNS}`·`{AVOID_PATTERNS}`·`{SINGLE_VARIABLE_EXPERIMENT}`를 이 내용으로 채운다. 참조 이미지를 첨부하지 않는 텍스트 대체가 아니다.",
+        "매일 미래예측 캐릭터 시트 생성 전에 생성 에이전트가 읽고 `context/forecasts/CHARACTER_SHEET_PROMPT.md` v5의 `{BEST_SHOT_PATTERNS}`·`{AVOID_PATTERNS}`·`{SINGLE_VARIABLE_EXPERIMENT}`를 이 내용으로 채운다. 참조 이미지를 첨부하지 않는 텍스트 대체가 아니다. "
+        "생성 에이전트는 채점·기록을 하지 않는다 — 채점은 생성자와 다른 독립 판정자(유자 또는 다른 AI)가 PNG 원본을 직접 열어 한다.",
         "",
-        f"## 1. 명예의 전당 — 따라할 기준점 (100점 중 {HOF_MIN_SCORE}점 이상, 상위 {HOF_SIZE})",
+        f"## 1. 명예의 전당 — 따라할 기준점 (100점 중 {HOF_MIN_SCORE}점 이상, 상위 {HOF_SIZE}, 독립 판정 기록만)",
         "",
     ]
     if not hof:
-        lines.append(f"아직 {HOF_MIN_SCORE}점 이상 기록이 없다.")
+        lines.append(f"아직 {HOF_MIN_SCORE}점 이상 독립 판정 기록이 없다.")
     for i, e in enumerate(hof, 1):
         lines.append(f"### {i}. {e['date']} — {' · '.join(e['names'])} · {e['total']}점")
         lines.append(f"- 시트: [assets/future-characters-{e['date']}.png](../../../{e['sheet']}) · 설계: [characters-{e['date']}.md](../characters-{e['date']}.md)")
@@ -489,6 +550,13 @@ def render_context_md(records: list, anti: list, as_of: str) -> str:
         lines.append("")
     lines.append(f"읽기용 문서: [hall-of-fame.md](hall-of-fame.md)")
     lines.append("")
+    if pending:
+        lines.append("### 독립 검증 대기 — 자기 가채점 (명예의 전당 제외 · 따라할 패턴으로 쓰지 않음)")
+        lines.append("")
+        for r in pending:
+            lines.append(f"- {r['date']} — {' · '.join(r['names'])} · {r['total']}점 (자기 가채점 · 독립 검증 대기) · 시트: [assets/future-characters-{r['date']}.png](../../../{r['sheet']}) · 설계: [characters-{r['date']}.md](../characters-{r['date']}.md)")
+        lines.append("독립 판정자가 PNG 원본을 직접 열어 다시 채점하기 전까지 이 기록의 점수·지킬 패턴을 다음 프롬프트의 근거로 쓰지 않는다.")
+        lines.append("")
 
     lines += [
         f"## 2. 피할 패턴 — 최근 상위 {ANTI_TOP_N} (안티패턴 원장)",
@@ -524,11 +592,14 @@ def render_context_md(records: list, anti: list, as_of: str) -> str:
         "|---|---|---|---|---|---|",
     ]
     for r in window:
+        score_cell = f"{r['total']} (자기 가채점 · 독립 검증 대기)" if pending_review(r) else str(r["total"])
         lines.append("| {date} | {names} | {bp} | {mo} | {pa} | {total} |".format(
             date=r["date"], names=" · ".join(r["names"]),
             bp=", ".join(r["body_plans"]), mo=", ".join(r["motifs"]),
-            pa=", ".join(r["palette"]), total=r["total"]))
+            pa=", ".join(r["palette"]), total=score_cell))
     lines.append("")
+    if pending:
+        lines.append("- 점수 열에 '자기 가채점 · 독립 검증 대기'로 표시된 행의 점수는 참고하지 않는다. 체형·모티프·팔레트는 실제 시트의 사실이므로 중복 회피에 그대로 쓴다.")
     counts = {}
     for r in window:
         for kind in ("body_plans", "motifs", "palette"):
@@ -558,15 +629,25 @@ def render_context_md(records: list, anti: list, as_of: str) -> str:
         "|---|---|---:|---|" + "---:|" * len(RUBRIC_IDS),
     ]
     for r in window:
+        total_cell = f"{r['total']} (자기 가채점)" if pending_review(r) else str(r["total"])
+        tier_cell = "독립 검증 대기" if pending_review(r) else tier(r["total"])
         lines.append("| {date} | {names} | {total} | {tier} | ".format(
-            date=r["date"], names=" · ".join(r["names"]), total=r["total"], tier=tier(r["total"]))
+            date=r["date"], names=" · ".join(r["names"]), total=total_cell, tier=tier_cell)
             + " | ".join(str(r["scores"][k]) for k in RUBRIC_IDS) + " |")
     lines.append("")
+    scored = [r for r in window if not pending_review(r)]
+    avg_note = ""
+    if not scored:
+        scored = window
+        avg_note = " (독립 판정 기록이 아직 없어 자기 가채점 값을 참고로만 계산)"
     avg = {}
     for k in RUBRIC_IDS:
-        avg[k] = sum(r["scores"][k] for r in window) / len(window)
-    lines.append("- 최근 7일 평균: " + " · ".join(
-        f"{k} {avg[k]:.1f}/{RUBRIC_MAX[k]}" for k in RUBRIC_IDS))
+        avg[k] = sum(r["scores"][k] for r in scored) / len(scored)
+    lines.append("- 최근 7일 평균(독립 판정 기록 기준): " + " · ".join(
+        f"{k} {avg[k]:.1f}/{RUBRIC_MAX[k]}" for k in RUBRIC_IDS) + avg_note)
+    pending_in_window = len(window) - len(scored)
+    if pending_in_window > 0 and scored is not window:
+        lines.append(f"- 자기 가채점 · 독립 검증 대기 기록 {pending_in_window}건은 평균과 실험 후보 계산에서 제외했다.")
     focus = max(RUBRIC_IDS, key=lambda k: ((RUBRIC_MAX[k] - avg[k]) / RUBRIC_MAX[k], RUBRIC_IDS.index(k)))
     gap = RUBRIC_MAX[focus] - avg[focus]
     lines.append(f"- 가장 여유가 큰 항목(오늘 실험 후보): **{focus} — {RUBRIC_LABEL[focus]}** (평균 {avg[focus]:.1f}/{RUBRIC_MAX[focus]}, 여유 {gap:.1f}점)")
@@ -575,7 +656,10 @@ def render_context_md(records: list, anti: list, as_of: str) -> str:
     exp = latest.get("experiment")
     if isinstance(exp, dict):
         note = f" — {exp['note']}" if exp.get("note") else ""
-        lines.append(f"- 최근 실험({latest['date']}): `{exp.get('id', '')}` {exp['variable']} → **{exp['result']}**{note}")
+        latest_tag = " · 자기 가채점 · 독립 검증 대기" if pending_review(latest) else ""
+        lines.append(f"- 최근 실험({latest['date']}{latest_tag}): `{exp.get('id', '')}` {exp['variable']} → **{exp['result']}**{note}")
+        if pending_review(latest):
+            lines.append("  → 자기 가채점 결과다. 독립 판정자가 다시 채점하기 전에는 이 결과를 근거로 프롬프트 기본값을 승격하지 않는다.")
         if exp["result"] == "kept":
             lines.append("  → 어제 채택된 변수는 오늘 프롬프트 기본값으로 유지하고, 새 변수는 하나만 더한다.")
         elif exp["result"] == "dropped":
@@ -593,11 +677,12 @@ def render_context_md(records: list, anti: list, as_of: str) -> str:
         "- result: (생성 후 kept | dropped | inconclusive)",
         "```",
         "",
-        "## 5. 오늘 생성 후 기록 계약",
+        "## 5. 생성 후 계약 — 생성 에이전트와 독립 판정자 분리",
         "",
-        f"1. PNG(`assets/future-characters-{next_d.isoformat()}.png`)와 기획 문서를 직접 보고 [RUBRIC.md](RUBRIC.md)의 6항목을 정수로 채점하고 항목별 근거를 적는다.",
-        f"2. 채점 JSON을 만들어 `python3 scripts/character_quality_log.py record --input <JSON>` 실행. 85점 이상이고 기존 상위 {HOF_SIZE}보다 높을 때만 명예의 전당이 바뀐다.",
-        "3. 생성·저장·전달은 점수와 무관하게 그대로 진행한다(비차단 기록 · QC_PASS 없음 · 검수 목적 재생성 없음).",
+        f"1. **생성 에이전트(레노버)**는 시트를 `assets/future-characters-{next_d.isoformat()}.png`에 저장하고 그림책까지 마친 뒤 **시트 PNG 경로와 기획 문서(`context/forecasts/characters-{next_d.isoformat()}.md`) 경로만 보고**한다. 스스로 채점하지 않고 `python3 scripts/character_quality_log.py record`를 실행하지 않는다.",
+        "2. **생성자와 다른 독립 판정자**(유자 또는 다른 AI)가 PNG 원본과 기획 문서를 직접 열어 [RUBRIC.md](RUBRIC.md)의 6항목을 정수로 채점하고 항목별 근거를 적는다. `evaluator`에는 독립 판정자 이름을 적는다.",
+        f"3. 독립 판정자가 채점 JSON을 만들어 `python3 scripts/character_quality_log.py record --input <JSON>`을 실행한다. 스크립트는 시트 PNG 원본의 sha256 해시(`sheet_sha256`)를 기록에 붙이고 `validate`가 해시를 대조한다. 85점 이상이고 기존 상위 {HOF_SIZE}보다 높을 때만 명예의 전당이 바뀐다.",
+        "4. 생성·저장·전달은 점수와 무관하게 그대로 진행한다(비차단 기록 · QC_PASS 없음 · 검수 목적 재생성 없음).",
         "",
     ]
     return "\n".join(lines).rstrip() + "\n"
@@ -663,7 +748,7 @@ def validate_all(root: Path) -> tuple:
                     errors.append("hall-of-fame.json: min_score/size가 스크립트 상수와 다릅니다")
                 if hof_obj.get("entries") != expected_hof:
                     errors.append("hall-of-fame.json: scores.jsonl에서 계산한 상위 3과 다릅니다 — render-context를 실행하세요")
-        expected_hof_md = render_hof_md(expected_hof)
+        expected_hof_md = render_hof_md(expected_hof, pending_review_records(scores))
         for key, expected in (("hof_md", expected_hof_md),
                               ("context", render_context_md(scores, anti, seen_dates[-1]))):
             fp = p[key]
@@ -692,6 +777,10 @@ def cmd_validate(args) -> int:
         return 1
     hof_dates = [e["date"] for e in compute_hof(scores)]
     print(f"  [OK] 명예의 전당: {', '.join(hof_dates) if hof_dates else '없음'}")
+    pending = pending_review_records(scores)
+    if pending:
+        print("  [대기] 독립 검증 대기(자기 가채점 · 명예의 전당 제외): " +
+              ", ".join(f"{r['date']}({r['total']}점)" for r in pending))
     print("검증 통과")
     return 0
 
@@ -715,12 +804,20 @@ def cmd_record(args) -> int:
     if not errs and not isinstance(new_anti, list):
         errs.append("new_anti_patterns: 목록이어야 합니다")
     p, scores, anti = load_store(root)
+    replacing = None
     if not errs:
-        if any(r.get("date") == rec["date"] for r in scores):
-            errs.append(f"이미 기록된 날짜입니다: {rec['date']} (원장은 append-only)")
-        if scores and rec["date"] <= max(r["date"] for r in scores):
+        existing_rec = next((r for r in scores if r.get("date") == rec["date"]), None)
+        if existing_rec is not None:
+            if not pending_review(existing_rec):
+                errs.append(f"이미 기록된 날짜입니다: {rec['date']} (원장은 append-only)")
+            elif pending_review(rec):
+                errs.append(f"{rec['date']}에는 이미 자기 가채점 기록이 있습니다 — 독립 판정자가 다시 채점한 기록(evaluator 독립 판정자, review_status {REVIEW_INDEPENDENT})으로 교체하세요")
+            else:
+                replacing = existing_rec
+        elif scores and rec["date"] <= max(r["date"] for r in scores):
             errs.append(f"날짜는 기존 최신 기록({max(r['date'] for r in scores)})보다 뒤여야 합니다")
-        existing = {(a.get("date"), a.get("id")) for a in anti}
+        existing = {(a.get("date"), a.get("id")) for a in anti
+                    if not (replacing and a.get("date") == rec["date"])}
         for item in new_anti:
             if not isinstance(item, dict):
                 continue
@@ -736,20 +833,27 @@ def cmd_record(args) -> int:
     canonical.setdefault("experiment", rec.get("experiment"))
     canonical.setdefault("keep", list(rec.get("keep", [])))
     canonical.setdefault("baseline", bool(rec.get("baseline", False)))
+    if "review_status" not in canonical:
+        canonical["review_status"] = (REVIEW_PENDING if is_generator_evaluator(rec.get("evaluator"))
+                                      else REVIEW_INDEPENDENT)
     if "notes" not in canonical and "notes" in rec:
         canonical["notes"] = rec["notes"]
+    canonical["sheet_sha256"] = sha256_file(root / rec["sheet"])
 
     prev = recent_before(scores, date.fromisoformat(rec["date"]))
     warnings = duplicate_warnings(canonical, prev)
 
-    all_scores = scores + [canonical]
+    all_scores = [r for r in scores if r.get("date") != rec["date"]] + [canonical]
+    all_scores.sort(key=lambda r: r["date"])
     new_lines = [{"date": rec["date"], "id": it["id"], "title": it["title"],
                   "evidence": it["evidence"], "fix": it["fix"]} for it in new_anti]
-    all_anti = anti + new_lines
+    kept_anti = [a for a in anti if not (replacing and a.get("date") == rec["date"])]
+    all_anti = kept_anti + new_lines
     hof = compute_hof(all_scores)
+    pending = pending_review_records(all_scores)
 
     write_jsonl_atomic(p["scores"], all_scores)
-    if new_lines:
+    if new_lines or replacing:
         write_jsonl_atomic(p["anti"], all_anti)
     write_json_atomic(p["hof_json"], {
         "schema_version": 1,
@@ -757,10 +861,15 @@ def cmd_record(args) -> int:
         "size": HOF_SIZE,
         "entries": hof,
     })
-    write_text_atomic(p["hof_md"], render_hof_md(hof))
+    write_text_atomic(p["hof_md"], render_hof_md(hof, pending))
     write_text_atomic(p["context"], render_context_md(all_scores, all_anti, rec["date"]))
 
-    print(f"기록 완료: {_summary_line(canonical)}")
+    if replacing:
+        print(f"자기 가채점 기록을 독립 판정 기록으로 교체: {_summary_line(canonical)}")
+    else:
+        print(f"기록 완료: {_summary_line(canonical)}")
+    if pending_review(canonical):
+        print("상태: 자기 가채점 · 독립 검증 대기 (명예의 전당 제외)")
     hof_text = " · ".join("{}({})".format(e["date"], e["total"]) for e in hof) if hof else "없음"
     print(f"명예의 전당: {hof_text}")
     print(f"안티패턴 추가: {len(new_lines)}줄 (원장 {len(all_anti)}줄)")
@@ -785,7 +894,7 @@ def cmd_render(args) -> int:
     hof = compute_hof(scores)
     write_json_atomic(p["hof_json"], {
         "schema_version": 1, "min_score": HOF_MIN_SCORE, "size": HOF_SIZE, "entries": hof})
-    write_text_atomic(p["hof_md"], render_hof_md(hof))
+    write_text_atomic(p["hof_md"], render_hof_md(hof, pending_review_records(scores)))
     write_text_atomic(p["context"], render_context_md(scores, anti, as_of))
     print(f"갱신: {p['hof_md'].name}, {p['context'].name} (기준일 {as_of})")
     return 0

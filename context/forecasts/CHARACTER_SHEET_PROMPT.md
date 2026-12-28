@@ -7,7 +7,8 @@
 사용자 지시("매일 신규 캐릭터 개발 ... 계속 퀄리티가 좋아질수있도록")로 매일 시트를 채점·누적해 다음 날 생성에 되먹이는 루프를 연결했다. 채점표·파일 형식·규칙은 `context/forecasts/character-quality/RUBRIC.md`와 `README.md`에 있다. 아래 v4 원칙과 생성 템플릿 본문은 그대로 쓰고, 루프 슬롯 세 개만 채운다.
 - 생성 전 `context/forecasts/character-quality/next-prompt-context.md`를 읽는다(전날 `record`가 자동 갱신, 없거나 낡았으면 `python3 scripts/character_quality_log.py render-context`).
 - 템플릿 슬롯: `{{BEST_SHOT_PATTERNS}}` = 명예의 전당 상위 3장의 `지킬 패턴`, `{{AVOID_PATTERNS}}` = 안티패턴 원장 상위 5개의 `고칠 점`, `{{SINGLE_VARIABLE_EXPERIMENT}}` = 오늘의 단일 변수 실험 1개. 명예의 전당 시트는 참조 이미지가 아니라 패턴 설명이며, 실제 참조 입력은 그날 새 시트로 만든 그림책에서만 쓴다.
-- 한 번에 변수 1개만 바꾼다. 실험 결과는 `characters-YYYY-MM-DD.md`와 `record` JSON에 kept/dropped/inconclusive로 남긴다. kept 변수만 다음 날 프롬프트 기본값으로 승격하고 아래 버전 이력에 한 줄 추가한다. dropped는 되돌리고 inconclusive는 같은 변수만 한 번 더 확인한다.
+- 한 번에 변수 1개만 바꾼다. 실험 결과는 `characters-YYYY-MM-DD.md`에 kept/dropped/inconclusive로 남긴다(실제 채점 기록은 독립 판정자가 PNG를 다시 열어 갱신한다). kept 변수만 다음 날 프롬프트 기본값으로 승격하고 아래 버전 이력에 한 줄 추가한다. dropped는 되돌리고 inconclusive는 같은 변수만 한 번 더 확인한다.
+- 채점·기록은 생성자와 다른 독립 판정자(유자 또는 다른 AI) 몫이다. 생성 에이전트(레노버)는 시트 PNG 경로와 기획 문서 경로만 보고하고 `character_quality_log.py record`를 실행하지 않는다.
 - 채점·기록은 비차단이다. QC_PASS·검수 목적 재생성·발행 보류를 하지 않고 생성→저장→전달을 그대로 진행한다.
 
 ### 프롬프트 버전 이력
@@ -118,7 +119,7 @@ Return one final model sheet.
 
 ## 다음 단계 입력 계약
 - 시트 결과와 이 설정 문서가 다음 미래 그림책의 정체성 기준이다. 이미지 도구의 실제 참조 입력으로 시트를 전달한다.
-- 생성 후 시트를 직접 보고 `context/forecasts/character-quality/RUBRIC.md`로 하루 1건 채점해 `python3 scripts/character_quality_log.py record --input <JSON>`으로 남긴다. 이 기록이 다음 날 `next-prompt-context.md`의 재료가 된다(비차단, 재생성 없음).
+- 생성 후에는 시트 PNG 경로와 기획 문서 경로만 보고한다. 채점은 생성자와 다른 독립 판정자가 PNG 원본을 직접 열어 `context/forecasts/character-quality/RUBRIC.md`로 하루 1건 채점해 `python3 scripts/character_quality_log.py record --input <JSON>`으로 남긴다. 이 기록이 다음 날 `next-prompt-context.md`의 재료가 된다(비차단, 재생성 없음).
 - 다음 장면 프롬프트에는 고정 특징/크기 비율과 장면별 접촉·반응을 함께 전달한다. 미래 기술 소품 때문에 몸까지 로봇으로 바꾸지 않는다.
 - 프롬프트 개선만으로 완벽한 일관성을 보장했다고 말하지 않는다.
 - 별도 육안/비전/OCR 품질 검수 및 검수 재생성은 추가하지 않는다. 시트를 다음 생성 입력으로 확인하는 행위와 품질 검수는 구분한다.

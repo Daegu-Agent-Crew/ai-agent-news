@@ -141,10 +141,14 @@ checks:
           - '"updatedAt"'
           - '"days"'
       # 최신 저녁 브리핑 원문이 GitHub에 실제로 전달됐는지
+      #   제목·날짜 표기가 날마다 조금씩 달라도 전달 여부를 본다(2026-12-29: 제목 줄에 날짜 없이 '날짜: 2026-12-29' 줄로 표기).
+      #   제목 문구와 날짜를 따로 확인 — 한 문자열로 묶으면 구분자·줄바꿈 차이로 헛FAIL이 난다(run 52525326449).
       - type: remote_url
         url: https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/main/{{latest:context/briefings/????-??-??.md}}
         min_bytes: 1000
-        must_contain: "AI 뉴스 데일리 브리핑 — {{latest_date:context/briefings/????-??-??.md}}"
+        must_contain:
+          - "AI 뉴스 데일리 브리핑"
+          - "{{latest_date:context/briefings/????-??-??.md}}"
 
 extensions:
   # 아직 v1에 구현되지 않은 플러그인 — receipt에 SKIPPED로 기록되고 판정에는 영향 없다.

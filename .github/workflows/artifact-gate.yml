@@ -19,7 +19,10 @@ jobs:
       artifact_path: artifact.yaml
       upload_artifact: true
       fetch_depth: 1
+      # context/forecasts: artifact.yaml의 그림책 PNG 날짜 기준(characters-*.md)을 찾는 데 필요(작은 md만 있음).
+      # assets/는 약 480MB라 받지 않는다.
       sparse_checkout: |
         context/records
         context/briefings
         context/wiki
+        context/forecasts

@@ -2113,3 +2113,33 @@ Copilot Fusion GA(턴 단위 다중 모델 오케스트레이션·과제당 1/3 
 ### 55차 갱신 요약
 Workspace 서브에이전트 Minis(전용 이메일·Drive 계정 부여)와 Google AI Ultra의 제3자 코딩 에이전트 파일럿(Amp·OpenClaw·OpenCode에서 Gemini 4 직접 사용)이, 서브에이전트 상식화와 모델 유통 개방을 동시에 여는 55차다.
 
+## 2026년 12월 56차 갱신: 브라우저의 능동형 비서와 검증의 공용 검문소 — Gemini Chrome 스킬 자동 적용, SynthID Detector C2PA 통합
+
+### 1. Gemini in Chrome — 저장 스킬의 자동 적용·대화형 생성·참조 파일 첨부 ⭐⭐⭐⭐
+
+재사용 가능한 지시 묶음(스킬)을 관련 웹페이지·작업에 자동 적용, 대화로 스킬 생성, 참조 파일 첨부(체크리스트·스타일 가이드 대조·탭 묶음 브리프)가 가능해짐. 스킬마다 자동 사용 on/off 가능, 전 지역·언어 데스크톱 순차 배포.
+
+**출처**: [TechCrunch](../../records/2026-12-11-gemini-chrome-auto-skills.md) (12/10 발행·12/11 수집, 교차 확인 2)
+
+### 2. SynthID Detector — C2PA Content Credentials와 파트너 워터마크 일괄 검사, Verify AI API GA ⭐⭐⭐⭐
+
+이미지·영상·오디오 업로드에서 SynthID 워터마크(OpenAI·NVIDIA·Kakao·Apple·신규 HeyGen)와 C2PA를 한 곳에서 확인. Google Cloud Verify AI API(이미지)도 GA. 여러 회사의 출처 표시를 검증하는 공통 검문소.
+
+**출처**: [Google 공식 블로그](../../records/2026-12-11-synthid-detector-c2pa-update.md) (12/10 발행·12/11 수집, official)
+
+### 3. Instinct — Google Messages 진입, RCS 지원으로 양쪽 기본 메시징 앱 상륙 ⭐⭐⭐
+
+100억 달러 평가액 에이전트 스타트업이 iMessage·WhatsApp·SMS·Telegram에 이어 Google Messages(RCS)까지 확보 — 미국 하루 10억 통+ 앱 진입. 계정·작업·기억은 앱 간 유지. "소비자가 이미 쓰는 앵 안으로" 유통 전략.
+
+**출처**: [TechCrunch](../../records/2026-12-11-instinct-ai-agent-google-messages-rcs.md) (12/10 발행·12/11 수집, 교차 확인 2)
+
+### 56차 갱신 분석: 접점의 자율화와 검증의 표준화
+
+1. **능동형 비서(1번)**: 브라우저 AI가 요청 대기형에서 상황 판단형으로 — 38차 Claude Duet 능동형(push)의 소비자·브라우저 편
+2. **공용 검증 인프라(2번)**: 경쟁사 워터마크를 한 도구에서 검사 — 도구 생태계의 드물게 협력적인 층위
+3. **유통의 완결(3번)**: 39차 SMS·iMessage 소비자 에이전트 경쟁이 RCS로 마지막 대형 채널 확보
+
+> 💡 **종합 교차 참조**: 1번은 [산업 75차](../industry-trends.md) OpenRouter 에이전트 토큰 79%의 접점 확산·55차 Minis 스킬화의 후속. 2번은 [산업 44차](../industry-trends.md) textGrain·OpenAI EU 워터마크 축의 검증 편. 3번은 39차 소비자 에이전트 가격 기준선의 채널 후속.
+
+### 56차 갱신 요약
+Gemini Chrome 스킬 자동 적용(능동형 브라우저 비서), SynthID Detector의 C2PA·파트너 워터마크 통합 검증, Instinct의 RCS 진입이 접점·검증·유통 3계층을 동시에 확장하는 56차다.

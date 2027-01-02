@@ -1,3 +1,4 @@
+import json
 import importlib.util
 from pathlib import Path
 import tempfile
@@ -49,5 +50,22 @@ class GateTests(unittest.TestCase):
         for name in ['../x.png','news-digest-2026-12-23.png']:
             with self.assertRaises(ValueError):m.expected_paths('2026-12-22',name)
         self.assertEqual(len(m.expected_paths('2026-12-22')),5)
+
+class RegistryTests(unittest.TestCase):
+    def setUp(self):
+        self.item = {'path': 'assets/a.png', 'url': m.RAW+'assets/a.png', 'sha256': 'abc'}
+        self.row = {'date': '2027-01-02', 'agent': 'lenovo1', 'prompt': 'original\n한국어', 'url': self.item['url'], 'sha256': 'abc'}
+
+    def check(self, rows):
+        return m.verify_image_registry('2027-01-02', [self.item], ('\n'.join(json.dumps(r) for r in rows)).encode())
+
+    def test_registered_image_passes(self):
+        self.assertEqual(self.check([self.row]), [self.item['url']])
+
+    def test_missing_or_wrong_record_blocks_success(self):
+        with self.assertRaises(ValueError): self.check([])
+        for field, value in [('date', '2027-01-01'), ('agent', 'other'), ('prompt', ''), ('url', 'wrong'), ('sha256', 'old')]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.check([dict(self.row, **{field: value})])
 
 if __name__=='__main__':unittest.main()

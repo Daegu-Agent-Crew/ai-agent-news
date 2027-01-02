@@ -25,3 +25,10 @@ python3 scripts/generate_picturebook.py --scene "$PREFIX/tmp/news-digest-scene-Y
 
 ## 실행 수집·종료 계약
 exec의 timeout은 생성기 1800초보다 짧게 설정하지 않는다. yield는 종료/실패가 아니다. 실행 중이면 process로 동일 세션의 종료 결과를 수집하고 중복 실행하지 않는다. 각 생성 단계는 1800초, 전체 작업은 6000초 예산이다. 완료 응답만으로 성공 판정하지 않으며 호출자가 필수 파일·원격 해시를 독립 검사한다. 파일이 없거나 업로드가 실패하면 실패 단계를 명시한다.
+
+## 이미지 기록 필수 (2027-01-02 사용자 지시)
+- 이미지마다 생성 전에 실제 입력 프롬프트를 파일로 보존한다. 이미지 도구 호출의 prompt와 크기·투명 설정도 가능하면 그대로 보존한다. 실행기 입력만 남았다면 그 범위를 notes에 명시하고 하위 도구 원문으로 가장하지 않는다.
+- GitHub 이미지 업로드 직후 공개 이미지는 Daegu-Agent-Crew/image-pipeline의 logs/images.jsonl에 date(Asia/Seoul), agent(lenovo1), prompt(원문), url(실제 이미지 주소)을 1장당 한 줄 append한다. 크기·투명 설정이 있으면 포함한다. 기존 줄은 보존하고 URL 중복을 확인한다.
+- 저장소 logs/README.md에 따라 브랜치 → PR → 검사 통과 후 반영한다. 비공개·민감 입력은 team-memory/context/image-log/private-images.jsonl로 분리하며 공개 원장에 옮기지 않는다.
+- 뉴스·새 캐릭터 시트·미래 그림책 3장 모두 기록한다. 원장 반영 및 원격 재조회 전에는 전체 완료로 보고하지 않는다. 기록만 실패하면 이미지 재생성 없이 기록부터 복구한다. 이미지 링크는 기록 대기 상태와 함께 전달할 수 있다.
+- run_picturebook_cron.py는 공개 원장 main에서 3장의 날짜·작성자·프롬프트·URL을 검사한다. 기록 PR이 아직 미반영이면 기록 대기로 보고하며 검사 우회 금지.

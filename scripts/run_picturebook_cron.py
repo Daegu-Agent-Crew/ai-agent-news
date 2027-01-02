@@ -53,6 +53,25 @@ def verify_artifacts(root, paths, fetch):
     return evidence
 
 
+REGISTRY = 'https://raw.githubusercontent.com/Daegu-Agent-Crew/image-pipeline/main/logs/images.jsonl'
+
+
+def verify_image_registry(day, evidence, data):
+    rows = [json.loads(line) for line in data.decode('utf-8').splitlines() if line.strip()]
+    checked = []
+    for item in evidence:
+        if not item['path'].endswith('.png'):
+            continue
+        matches = [r for r in rows if r.get('url') == item['url']
+                   and r.get('date') == day and r.get('agent') == 'lenovo1'
+                   and isinstance(r.get('prompt'), str) and r['prompt'].strip()
+                   and (not r.get('sha256') or r['sha256'] == item['sha256'])]
+        if not matches:
+            raise ValueError(f"image registry missing or mismatched: {item['path']}; preserve images, repair log only")
+        checked.append(item['url'])
+    return checked
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache'})
     with urllib.request.urlopen(req, timeout=90) as r:
@@ -104,8 +123,10 @@ def main():
             raise ValueError(f'invalid agent result; diagnostic files: {run}')
         require_success(completed.returncode, envelope)
     evidence = verify_artifacts(ROOT, paths, fetch)
+    logged = verify_image_registry(a.date, evidence, fetch(REGISTRY))
+    (run / 'registry-verified.json').write_text(json.dumps(logged, ensure_ascii=False))
     (run / 'verified.json').write_text(json.dumps(evidence, ensure_ascii=False, indent=2))
-    print(f'🖼️ AI 뉴스 그림책 ({a.date}) — 필수 산출물 5개 생성·원격 원본 확인됨')
+    print(f'🖼️ AI 뉴스 그림책 ({a.date}) — 필수 산출물 5개·이미지 3장 원격 기록 확인됨')
     for item in evidence:
         print(item['url'])
     print(f'https://daegu-agent-crew.github.io/ai-agent-news/archive.html?date={a.date}')

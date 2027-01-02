@@ -10,7 +10,7 @@ KEEP = int(sys.argv[1]) if len(sys.argv) > 1 else 8
 WIKI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "context", "wiki")
 FILES = ["frameworks-overview.md", "models-overview.md", "research-overview.md",
          "tools-overview.md", "industry-trends.md"]
-DATED = re.compile(r"## 2026년 \d+월 \d+차")
+DATED = re.compile(r"## \d{4}년 \d+월 \d+차")
 WIKI_LINK = re.compile(r"\]\(((?:frameworks-overview|models-overview|research-overview|tools-overview|industry-trends|human-roles|human-roles-in-agentic-era)\.md)")
 
 
